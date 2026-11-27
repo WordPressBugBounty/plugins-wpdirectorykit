@@ -146,10 +146,10 @@ function shortcode_wdk_listing_field_value_text($atts, $content){
     if(wdk_field_value($data['settings']['field_id'], $post_id) == '')
         return false;
         
-    $data['field_value'] = apply_filters( 'wpdirectorykit/listing/field/value', (wmvc_show_data('value', $data['field_value'])), $data['settings']['field_id']);
+    $data['field_value'] = apply_filters( 'wpdirectorykit/listing/field/value', (wmvc_show_data('value', $data['field_value'])), $data['settings']['field_id'], '', TRUE, TRUE);
 
     if($data['settings']['norender'] == 1) {
-        return $data['field_value'];
+        return wp_kses_post($data['field_value']);
     } else {
         return wdk_shortcodes_view('shortcode-wdk-listing-field-value-text', $data);
     }

@@ -204,7 +204,7 @@ class WdkListingSimilarListings extends WdkElementorBase {
 
         if (isset($wdk_listing_id)) {
             global $wpdb;
-            $this->WMVC->db->where($wpdb->prefix.'wdk_listings.post_id != '.$wdk_listing_id) ;
+            $this->WMVC->db->where($wpdb->prefix.'wdk_listings.post_id != '.intval($wdk_listing_id)) ;
         }
 
         $this->data['results'] = $this->WMVC->listing_m->get_pagination($this->data['settings']['per_page'], $offset, array('is_activated' => 1,'is_approved'=>1));

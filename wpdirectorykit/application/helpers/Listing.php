@@ -622,8 +622,8 @@ if(!function_exists('wdk_listing_card')) {
 				return '';
 			}
 
-			global $wdk_listing_id;
-			$wdk_listing_id = wmvc_show_data('post_id', $listing);
+		global $wdk_listing_id;
+		$wdk_listing_id = intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE));
 			
 			if ($post_data) {
 				if ($post_data->post_type == 'page' || $post_data->post_type == 'elementor_library') {

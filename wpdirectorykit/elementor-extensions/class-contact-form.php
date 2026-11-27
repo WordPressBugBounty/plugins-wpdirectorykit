@@ -239,8 +239,8 @@ class WdkContactFormExt extends \ElementinvaderAddonsForElementor\Widgets\EliCon
 
         $post_id = get_the_ID();
         if(isset($wdk_listing_id)){
-            $this->content ['wlisting_fields'] .= '<input name="listing_id" type="hidden"  value="'.$wdk_listing_id.'" >';
-            $this->content ['wlisting_fields'] .= '<input name="listing_link" type="hidden"  value="'.get_permalink(wmvc_show_data('post_id', $post_id)) .'" >';
+            $this->content ['wlisting_fields'] .= '<input name="listing_id" type="hidden"  value="'.intval($wdk_listing_id).'" >';
+            $this->content ['wlisting_fields'] .= '<input name="listing_link" type="hidden"  value="'.get_permalink(intval($wdk_listing_id)) .'" >';
         }
         wp_enqueue_script( 'wdk-booking-calculator-price' );
         if(function_exists('run_wdk_bookings')) {

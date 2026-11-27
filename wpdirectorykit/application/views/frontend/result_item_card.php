@@ -53,7 +53,7 @@ $thumbnail_printed = false;
 $slides_count_limit = 5;
 
 global $wdk_listing_result_id;
-$wdk_listing_result_id = wmvc_show_data('post_id', $listing);
+$wdk_listing_result_id = intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE));
 
 $parsed_url = wp_parse_url($url);
 $site_host  = wp_parse_url(home_url(), PHP_URL_HOST);
@@ -275,10 +275,10 @@ class="wdk-listing-card <?php if( wdk_get_option('wdk_experimental_features') &&
             
             <?php if(function_exists('run_wdk_favorites')): ?>
                 <span class="wdk-favorites-actions">
-                    <a title="<?php echo esc_attr__('Favorite', 'wpdirectorykit');?>"  href="#" data-post_type="wdk-listing" data-post_id="<?php echo esc_attr(wmvc_show_data('post_id', $listing));?>" class="wdk-add-favorites-action <?php echo (esc_attr($favorite_added))?'wdk-hidden':''; ?>"  data-ajax="<?php echo esc_url(admin_url( 'admin-ajax.php' )); ?>">
+                    <a title="<?php echo esc_attr__('Favorite', 'wpdirectorykit');?>"  href="#" data-post_type="wdk-listing" data-post_id="<?php echo esc_attr(intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE)));?>" class="wdk-add-favorites-action <?php echo (esc_attr($favorite_added))?'wdk-hidden':''; ?>"  data-ajax="<?php echo esc_url(admin_url( 'admin-ajax.php' )); ?>">
                         <i class="fa fa-heart-o"></i>
                     </a>
-                    <a title="<?php echo esc_attr__('Favorite', 'wpdirectorykit');?>"  href="#" data-post_type="wdk-listing" data-post_id="<?php echo esc_attr(wmvc_show_data('post_id', $listing));?>" class="wdk-remove-favorites-action <?php echo (!esc_attr($favorite_added))?'wdk-hidden':''; ?>" data-ajax="<?php echo esc_url(admin_url( 'admin-ajax.php' )); ?>">
+                    <a title="<?php echo esc_attr__('Favorite', 'wpdirectorykit');?>"  href="#" data-post_type="wdk-listing" data-post_id="<?php echo esc_attr(intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE)));?>" class="wdk-remove-favorites-action <?php echo (!esc_attr($favorite_added))?'wdk-hidden':''; ?>" data-ajax="<?php echo esc_url(admin_url( 'admin-ajax.php' )); ?>">
                         <i class="fa fa-heart"></i>
                     </a>
                     <i class="fa fa-spinner fa-spin fa-custom-ajax-indicator"></i>
@@ -286,7 +286,7 @@ class="wdk-listing-card <?php if( wdk_get_option('wdk_experimental_features') &&
             <?php endif; ?>
 
             <?php if(shortcode_exists('wdk-compare-listing-button') && !get_option('wdk_compare_disable_on_result_items')):?>
-                <?php echo do_shortcode('[wdk-compare-listing-button wdk_listing_id="'.esc_attr(wmvc_show_data('post_id', $listing)).'" ]');?>
+                <?php echo do_shortcode('[wdk-compare-listing-button wdk_listing_id="'.esc_attr(intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE))).'" ]');?>
             <?php endif;?>
             </div>
         <?php endif;?>

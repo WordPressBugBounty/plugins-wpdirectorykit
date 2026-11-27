@@ -1464,11 +1464,11 @@ class Wdk_frontendajax extends Winter_MVC_Controller {
 						wmvc_show_data('is_custom_layout_enable', $settings_el_results) == 'yes'
 					) {
 						if ($options['layout_type'] == 'list' && wmvc_show_data('custom_layout_id_list', $settings_el_results, false)) {
-							$content = '';
-							$post_data = get_post(wmvc_show_data('custom_layout_id_list', $settings_el_results, false));
+						$content = '';
+						$post_data = get_post(wmvc_show_data('custom_layout_id_list', $settings_el_results, false));
 
-							global $wdk_listing_id;
-							$wdk_listing_id = wmvc_show_data('post_id', $listing);
+						global $wdk_listing_id;
+						$wdk_listing_id = intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE));
 							if ($post_data && in_array($post_data->post_type, array('page', 'elementor_library'), true)
 								&& $post_data->post_status === 'publish' && !post_password_required($post_data)) {
 								if ($post_data->post_type == 'page' || $post_data->post_type == 'elementor_library') {
@@ -1482,11 +1482,11 @@ class Wdk_frontendajax extends Winter_MVC_Controller {
 							}
 							$listing->card_view = ($content);
 						} elseif ($options['layout_type'] == 'grid'  &&  wmvc_show_data('custom_layout_id_grid', $settings_el_results, false)) {
-							$content = '';
-							$post_data = get_post( wmvc_show_data('custom_layout_id_grid', $settings_el_results, false));
+						$content = '';
+						$post_data = get_post( wmvc_show_data('custom_layout_id_grid', $settings_el_results, false));
 
-							global $wdk_listing_id;
-							$wdk_listing_id = wmvc_show_data('post_id', $listing);
+						global $wdk_listing_id;
+						$wdk_listing_id = intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE));
 							if ($post_data && in_array($post_data->post_type, array('page', 'elementor_library'), true)
 								&& $post_data->post_status === 'publish' && !post_password_required($post_data)) {
 								if ($post_data->post_type == 'page' || $post_data->post_type == 'elementor_library') {
@@ -1536,8 +1536,8 @@ class Wdk_frontendajax extends Winter_MVC_Controller {
 					$listing->lng = wdk_move_gps($listing->lng);
 				}
 
-				if(!empty(wmvc_show_data('category_id', $listing))){
-					$category = $this->category_m->get_data(wmvc_show_data('category_id', $listing));
+				if(!empty(wmvc_show_data('category_id', $listing, '', TRUE, TRUE))){
+					$category = $this->category_m->get_data(intval(wmvc_show_data('category_id', $listing, '', TRUE, TRUE)));
 					if(wmvc_show_data('marker_image_id', $category, false, TRUE, TRUE)){
 						$pin_icon = wdk_image_src($category, 'full', NULL,'marker_image_id');
 					} else if(!empty(wmvc_show_data('font_icon_code', $category))) {
@@ -1550,9 +1550,9 @@ class Wdk_frontendajax extends Winter_MVC_Controller {
 				if($pin_icon){
 					$listing->inner_marker = '<div class="wdk_marker-container wdk_marker-container-image"><img src="'.esc_url($pin_icon).'" alt=""></div>';
 				}elseif($font_icon && empty($font_class)){
-					$listing->inner_marker = '<div class="wdk_marker-container category_id_'.esc_js(wmvc_show_data('category_id', $listing)).'"><div class="front wdk_face">'.$font_icon.'</div><div class="wdk_marker-card"><div class="wdk_marker-arrow"></div></div></div>';
+					$listing->inner_marker = '<div class="wdk_marker-container category_id_'.esc_js(intval(wmvc_show_data('category_id', $listing, '', TRUE, TRUE))).'"><div class="front wdk_face">'.$font_icon.'</div><div class="wdk_marker-card"><div class="wdk_marker-arrow"></div></div></div>';
 				}else{
-					$listing->inner_marker = '<div class="wdk_marker-container category_id_'.esc_attr(wmvc_show_data('category_id', $listing)).'"><div class="front wdk_face"><i class="'.esc_attr($font_class).'"></i></div><div class="wdk_marker-card"><div class="wdk_marker-arrow"></div></div></div>';
+					$listing->inner_marker = '<div class="wdk_marker-container category_id_'.esc_attr(intval(wmvc_show_data('category_id', $listing, '', TRUE, TRUE))).'"><div class="front wdk_face"><i class="'.esc_attr($font_class).'"></i></div><div class="wdk_marker-card"><div class="wdk_marker-arrow"></div></div></div>';
 				}
 
 				$data['output']['map_results'][] = array('post_id' => (int) $listing->post_id,

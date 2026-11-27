@@ -107,7 +107,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <?php
                         $content = '';
                         global $wdk_listing_id;
-                        $wdk_listing_id = wmvc_show_data('post_id', $listing);
+                        $wdk_listing_id = intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE));
                         $content = wdk_render_elementor_template( empty( $settings['custom_layout_id_list'] ) ? $settings['custom_layout_live_list'] : $settings['custom_layout_id_list'], true);
                     ?>
                     <?php if(true || !$is_edit_mode):?>
@@ -125,7 +125,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <?php
                         $content = '';
                         global $wdk_listing_id;
-                        $wdk_listing_id = wmvc_show_data('post_id', $listing);
+                        $wdk_listing_id = intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE));
                         $content = wdk_render_elementor_template( empty( $settings['custom_layout_id_grid'] ) ? $settings['custom_layout_live_grid'] : $settings['custom_layout_id_grid'], true);
                     ?>
                     <?php if(true || !$is_edit_mode):?>

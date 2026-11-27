@@ -265,8 +265,8 @@ if (!$is_edit_mode)
         $font_icon = $this->generate_icon($settings['conf_custom_map_pin_icon']);
         $pin_icon = $settings['conf_custom_map_pin']['url'];
 
-        if(!empty(wmvc_show_data('category_id', $listing))){
-            $category = $WMVC->category_m->get_data(wmvc_show_data('category_id', $listing));
+        if(!empty(wmvc_show_data('category_id', $listing, '', TRUE, TRUE))){
+            $category = $WMVC->category_m->get_data(intval(wmvc_show_data('category_id', $listing, '', TRUE, TRUE)));
             if(wmvc_show_data('marker_image_id', $category, false, TRUE, TRUE)){
                 $pin_icon = wdk_image_src($category, 'full', NULL,'marker_image_id');
             } else if(!empty(wmvc_show_data('font_icon_code', $category))) {
@@ -290,7 +290,7 @@ if (!$is_edit_mode)
         ?>
         <?php if(!empty($settings['custom_marker_fields']) &&  substr($this->data['settings']['custom_marker_fields'], strpos($this->data['settings']['custom_marker_fields'],'__')+2) == 'first_image'):?>
             auto_marker_size = true;
-            var innerMarker = '<div class="wdk_marker-container wdk_marker_label wdk_marker_clear category_id_<?php echo esc_js(wmvc_show_data('category_id', $listing));?>"><img src="<?php echo esc_js(wdk_image_src($listing));?>"></img></div>';
+            var innerMarker = '<div class="wdk_marker-container wdk_marker_label wdk_marker_clear category_id_<?php echo esc_js(intval(wmvc_show_data('category_id', $listing, '', TRUE, TRUE)));?>"><img src="<?php echo esc_js(wdk_image_src($listing));?>"></img></div>';
 
         <?php elseif(!empty($settings['custom_marker_fields']) &&  wdk_field_value (substr($this->data['settings']['custom_marker_fields'], strpos($this->data['settings']['custom_marker_fields'],'__')+2), $listing)):?>
             <?php
@@ -318,16 +318,16 @@ if (!$is_edit_mode)
                 $field_value .= apply_filters( 'wpdirectorykit/listing/field/suffix',wdk_field_option ($field_id, 'suffix'), $field_id);
             ?>
             auto_marker_size = true;
-            var innerMarker = '<div class="wdk_marker-container wdk_marker_label category_id_<?php echo esc_js(wmvc_show_data('category_id', $listing));?>"><?php echo esc_js(wp_strip_all_tags($field_value));?></div>';
+            var innerMarker = '<div class="wdk_marker-container wdk_marker_label category_id_<?php echo esc_js(intval(wmvc_show_data('category_id', $listing, '', TRUE, TRUE)));?>"><?php echo esc_js(wp_strip_all_tags($field_value));?></div>';
         <?php elseif($pin_icon):?>
             var image = '<?php echo esc_html($pin_icon);?>'; var innerMarker = '<div class="wdk_marker-container wdk_marker-container-image"><img src='+image+'></img></div>';
         <?php elseif($font_icon && empty($font_class)):?> 
-            var innerMarker = '<div class="wdk_marker-container category_id_<?php echo esc_js(wmvc_show_data('category_id', $listing));?>"><div class="front wdk_face"><?php echo wdk_viewe($font_icon);// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText?></div><div class="wdk_marker-card"><div class="wdk_marker-arrow"></div></div></div>';
+            var innerMarker = '<div class="wdk_marker-container category_id_<?php echo esc_js(intval(wmvc_show_data('category_id', $listing, '', TRUE, TRUE)));?>"><div class="front wdk_face"><?php echo wdk_viewe($font_icon);// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText?></div><div class="wdk_marker-card"><div class="wdk_marker-arrow"></div></div></div>';
         <?php else:?> 
-            var innerMarker = '<div class="wdk_marker-container category_id_<?php echo esc_js(wmvc_show_data('category_id', $listing));?>"><div class="front wdk_face"><i class="<?php echo esc_attr($font_class);?>"></i></div><div class="wdk_marker-card"><div class="wdk_marker-arrow"></div></div></div>';
+            var innerMarker = '<div class="wdk_marker-container category_id_<?php echo esc_js(intval(wmvc_show_data('category_id', $listing, '', TRUE, TRUE)));?>"><div class="front wdk_face"><i class="<?php echo esc_attr($font_class);?>"></i></div><div class="wdk_marker-card"><div class="wdk_marker-arrow"></div></div></div>';
         <?php endif;?>
         
-        wdk_markers.push(wdk_generate_marker_ajax_popup('<?php echo esc_url(admin_url('admin-ajax.php'));?>','<?php echo esc_html(wmvc_show_data('post_id', $listing));?>','<?php echo esc_html($listing_lat);?>','<?php echo esc_html($listing_lng);?>',innerMarker, wdk_jpopup_customOptions, auto_marker_size
+        wdk_markers.push(wdk_generate_marker_ajax_popup('<?php echo esc_url(admin_url('admin-ajax.php'));?>','<?php echo esc_html(intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE)));?>','<?php echo esc_html($listing_lat);?>','<?php echo esc_html($listing_lng);?>',innerMarker, wdk_jpopup_customOptions, auto_marker_size
                     , <?php if(wmvc_show_data('disable_cluster', $settings) == 'yes'):?> false<?php else:?> true <?php endif;?> <?php if(wmvc_show_data('custom_layout_id', $settings)):?>, <?php echo esc_js(wmvc_show_data('custom_layout_id', $settings));?> <?php endif;?>));
     <?php endforeach; ?> 
     wdk_map.addLayer(wdk_clusters);

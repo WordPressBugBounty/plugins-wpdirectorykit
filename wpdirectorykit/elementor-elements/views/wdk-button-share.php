@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ?>
 <div class="wdk-element" id="wdk_el_<?php echo esc_html($id_element);?>">
-    <a href="<?php echo esc_attr($link_url);?>" id="<?php echo esc_attr(wmvc_show_data('link_id', $settings));?>" class="wdk-element-button wdk-device-share-link">
+    <a href="<?php echo esc_url($link_url);?>" id="<?php echo esc_attr(wmvc_show_data('link_id', $settings));?>" class="wdk-element-button wdk-device-share-link">
         <?php if(wmvc_show_data('link_icon_position', $settings) == 'left') :?>
             <?php \Elementor\Icons_Manager::render_icon( $settings['link_icon'], [ 'aria-hidden' => 'true' ] ); ?>
         <?php endif;?>

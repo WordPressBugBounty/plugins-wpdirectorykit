@@ -34,7 +34,7 @@ if (! defined('ABSPATH')) {
                                             $post_data = get_post($settings['custom_layout_id_list']);
 
                                             global $wdk_listing_id;
-                                            $wdk_listing_id = wmvc_show_data('post_id', $listing);
+                                            $wdk_listing_id = intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE));
                                             if ($post_data) {
                                                 if ($post_data->post_type == 'page' || $post_data->post_type == 'elementor_library') {
                                                     $elementor_instance = \Elementor\Plugin::instance();
@@ -63,7 +63,7 @@ if (! defined('ABSPATH')) {
                                             $post_data = get_post($settings['custom_layout_id_grid']);
 
                                             global $wdk_listing_id;
-                                            $wdk_listing_id = wmvc_show_data('post_id', $listing);
+                                            $wdk_listing_id = intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE));
                                             if ($post_data) {
                                                 if ($post_data->post_type == 'page' || $post_data->post_type == 'elementor_library') {
                                                     $elementor_instance = \Elementor\Plugin::instance();

@@ -1948,9 +1948,7 @@ if ( ! function_exists('wdk_treefield_option'))
             wp_enqueue_script('wdk-treefield');
             wp_enqueue_style('wdk-treefield');
         }
-        wp_add_inline_script(
-            'wdk-treefield',
-            "jQuery(document).ready(function($) {
+        $init_script = "jQuery(document).ready(function($) {
                 $('#wdktreeelem" . esc_js($counter) . ":not(.init)').wdkTreefield({
                     ajax_url: '" . esc_js(admin_url('admin-ajax.php')) . "',
                     ajax_param: { 
@@ -1977,8 +1975,14 @@ if ( ! function_exists('wdk_treefield_option'))
                         $('#wdktreeelem" . esc_js($counter) . "').trigger('change');
                     }
                 }).addClass('init');
-            });"
-        ); 
+            });";
+
+        // Elementor AJAX renders return widget HTML without printing queued scripts.
+        if (class_exists('\Elementor\Plugin') && \Elementor\Plugin::$instance->editor->is_edit_mode()) {
+            $form .= wp_get_inline_script_tag($init_script);
+        } else {
+            wp_add_inline_script('wdk-treefield', $init_script);
+        }
         $counter++;
 		return $form;
 	}
