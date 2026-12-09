@@ -146,7 +146,7 @@ if ( ! function_exists('wdk_generate_search_form'))
                     } else {
                         $field = array(
                             "idfield" => wmvc_show_data('idfield', $field_data),
-                            "field_type" => wmvc_show_data('field_type', $field_data),
+                            "field_type" => wmvc_show_data('field_type', $field_data, '', TRUE, TRUE),
                             "field_label" =>wmvc_show_data('field_label', $field_data),
                             "prefix" => wmvc_show_data('prefix', $field_data),
                             "suffix" => wmvc_show_data('suffix', $field_data),
@@ -172,20 +172,27 @@ if ( ! function_exists('wdk_generate_search_form'))
             $field_data ['field_data'] = $field;
             $field_data ['predefinedfields_query'] = $predefinedfields_query;
 
-            if(in_array(wmvc_show_data('field_type', $field),array('SECTION'))) {
+            $field_type = isset($field['field_type']) ? $field['field_type'] : '';
+            
+            if(in_array($field_type, array('SECTION'))) {
                 continue;
             }
 
-            $field_view_path = WPDIRECTORYKIT_PATH.'application/views/search_fields/'.$subfolder.(wmvc_show_data('field_type', $field)).'.php';
+            // Security: Validate field_type contains no path traversal characters
+            if(empty($field_type) || strpos($field_type, '..') !== FALSE || strpos($field_type, '/') !== FALSE || strpos($field_type, '\\') !== FALSE) {
+                continue;
+            }
+            
+            $field_view_path = WPDIRECTORYKIT_PATH.'application/views/search_fields/'.$subfolder.$field_type.'.php';
             if(file_exists($field_view_path))
             {
-                $output .= $WMVC->view('search_fields/'.$subfolder.(wmvc_show_data('field_type', $field)), $field_data, FALSE);
+                $output .= $WMVC->view('search_fields/'.$subfolder.$field_type, $field_data, FALSE);
             }
             else
             {
                 /* show missing view file of field, only if print enable */
                 if($print)
-                    $output .= __('Missing VIEW file:', 'wpdirectorykit').' '.esc_html($subfolder).(wmvc_show_data('field_type', $field)).'.php';
+                    $output .= __('Missing VIEW file:', 'wpdirectorykit').' '.esc_html($subfolder).$field_type.'.php';
             }
 
         }
@@ -308,7 +315,7 @@ if ( ! function_exists('wdk_generate_search_form_fields_elementor'))
                     } else {
                         $field = array(
                             "idfield" => wmvc_show_data('idfield', $field_data),
-                            "field_type" => wmvc_show_data('field_type', $field_data),
+                            "field_type" => wmvc_show_data('field_type', $field_data, '', TRUE, TRUE),
                             "field_label" =>wmvc_show_data('field_label', $field_data),
                             "prefix" => wmvc_show_data('prefix', $field_data),
                             "suffix" => wmvc_show_data('suffix', $field_data),
@@ -341,22 +348,33 @@ if ( ! function_exists('wdk_generate_search_form_fields_elementor'))
             $field_data ['field_data'] = $field;
             $field_data ['predefinedfields_query'] = $predefinedfields_query;
 
-            if(in_array(wmvc_show_data('field_type', $field),array('SECTION'))) {
+            $field_type = isset($field['field_type']) ? $field['field_type'] : '';
+            
+            if(in_array($field_type, array('SECTION'))) {
                 continue;
             }
 
-            $field_suffix = strtoupper(wmvc_show_data('search_type_tree', $el_field_data,''));
+            // Security: Validate field_type contains no path traversal characters
+            if(empty($field_type) || strpos($field_type, '..') !== FALSE || strpos($field_type, '/') !== FALSE || strpos($field_type, '\\') !== FALSE) {
+                continue;
+            }
+
+            // Security: Get field_suffix from stored settings only, not POST, and validate
+            $field_suffix = strtoupper(wmvc_show_data('search_type_tree', $el_field_data, '', TRUE, TRUE));
+            if(strpos($field_suffix, '..') !== FALSE || strpos($field_suffix, '/') !== FALSE || strpos($field_suffix, '\\') !== FALSE) {
+                $field_suffix = '';
+            }
             
-            $field_view_path = WPDIRECTORYKIT_PATH.'application/views/search_fields/'.$subfolder.(wmvc_show_data('field_type', $field)).$field_suffix.'.php';
+            $field_view_path = WPDIRECTORYKIT_PATH.'application/views/search_fields/'.$subfolder.$field_type.$field_suffix.'.php';
             if(file_exists($field_view_path))
             {
-                $output .= $WMVC->view('search_fields/'.$subfolder.(wmvc_show_data('field_type', $field)).$field_suffix, $field_data, FALSE);
+                $output .= $WMVC->view('search_fields/'.$subfolder.$field_type.$field_suffix, $field_data, FALSE);
             }
             else
             {
                 /* show missing view file of field, only if print enable */
                 if($print)
-                    $output .= __('Missing VIEW file:', 'wpdirectorykit').' '.esc_html($subfolder).(wmvc_show_data('field_type', $field)).$field_suffix.'.php';
+                    $output .= __('Missing VIEW file:', 'wpdirectorykit').' '.esc_html($subfolder).$field_type.$field_suffix.'.php';
             }
         }
 
