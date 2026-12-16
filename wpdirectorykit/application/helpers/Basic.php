@@ -2115,6 +2115,273 @@ if ( ! function_exists('wdk_treefield_option_checkboxes'))
 	}
 }
 
+if ( ! function_exists('wdk_sanitize_id_list'))
+{
+	/**
+	 * Normalize a list of IDs for safe use in SQL IN() / FIELD() clauses.
+	 *
+	 * @param array|string|int $ids Comma-separated string or array of IDs.
+	 * @return int[] Positive integer IDs only.
+	 */
+	function wdk_sanitize_id_list($ids = array())
+	{
+		if(is_string($ids)) {
+			$ids = explode(',', $ids);
+		} elseif(is_numeric($ids)) {
+			$ids = array($ids);
+		}
+
+		if(!is_array($ids)) {
+			return array();
+		}
+
+		$clean = array();
+		foreach($ids as $id) {
+			$id = absint($id);
+			if($id > 0) {
+				$clean[] = $id;
+			}
+		}
+
+		return array_values(array_unique($clean));
+	}
+}
+
+if ( ! function_exists('wdk_js_setting_int'))
+{
+	/**
+	 * Read an Elementor setting as a safe integer for inline JavaScript.
+	 */
+	function wdk_js_setting_int($field_name, &$settings = NULL, $default = 0)
+	{
+		return intval(wmvc_show_data($field_name, $settings, $default, TRUE, TRUE));
+	}
+}
+
+if ( ! function_exists('wdk_js_setting_bool'))
+{
+	/**
+	 * Read an Elementor setting as a JS boolean literal (true/false).
+	 */
+	function wdk_js_setting_bool($field_name, &$settings = NULL, $default = false)
+	{
+		$val = wmvc_show_data($field_name, $settings, $default, TRUE, TRUE);
+		if($val === true || $val === 1 || $val === '1' || $val === 'true' || $val === 'yes' || $val === 'on') {
+			return 'true';
+		}
+		return 'false';
+	}
+}
+
+if ( ! function_exists('wdk_js_setting_json'))
+{
+	/**
+	 * Read an Elementor setting and encode it for safe inline JavaScript.
+	 */
+	function wdk_js_setting_json($field_name, &$settings = NULL, $default = '')
+	{
+		$val = wmvc_show_data($field_name, $settings, $default, TRUE, TRUE);
+		return wp_json_encode($val);
+	}
+}
+
+if ( ! function_exists('wdk_sanitize_gps_pair'))
+{
+	/**
+	 * Accept only a strict lat,lng numeric pair suitable for map bounds.
+	 *
+	 * @param mixed $value Raw coordinate pair.
+	 * @return string Empty string or "lat,lng" with float values.
+	 */
+	function wdk_sanitize_gps_pair($value = '')
+	{
+		$value = is_string($value) ? trim(wp_unslash($value)) : '';
+		if($value === '' || !function_exists('wdk_is_gps') || !wdk_is_gps($value)) {
+			return '';
+		}
+
+		$parts = array_map('trim', explode(',', $value));
+		if(count($parts) !== 2 || !is_numeric($parts[0]) || !is_numeric($parts[1])) {
+			return '';
+		}
+
+		$lat = (float) $parts[0];
+		$lng = (float) $parts[1];
+		if($lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) {
+			return '';
+		}
+
+		return $lat.','.$lng;
+	}
+}
+
+if ( ! function_exists('wdk_esc_attr_noshortcode'))
+{
+	/**
+	 * Escape for HTML attributes and neutralize shortcode brackets.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	function wdk_esc_attr_noshortcode($value = '')
+	{
+		$value = esc_attr((string) $value);
+		return str_replace(array('[', ']'), array('&#91;', '&#93;'), $value);
+	}
+}
+
+if ( ! function_exists('wdk_widget_setting'))
+{
+	/**
+	 * Read an Elementor / widget setting without allowing request override.
+	 *
+	 * @param string $field_name Setting key.
+	 * @param mixed  $settings   Settings array/object.
+	 * @param mixed  $default    Default value.
+	 * @param bool   $xss_clean  Whether to XSS-clean.
+	 * @return mixed
+	 */
+	function wdk_widget_setting($field_name, &$settings = NULL, $default = '', $xss_clean = TRUE)
+	{
+		return wmvc_show_data($field_name, $settings, $default, $xss_clean, TRUE);
+	}
+}
+
+if ( ! function_exists('wdk_sanitize_request_numeric'))
+{
+	/**
+	 * Accept only a numeric request value suitable for search min/max fields.
+	 *
+	 * @param mixed $value Raw request value.
+	 * @return string
+	 */
+	function wdk_sanitize_request_numeric($value = '')
+	{
+		$value = is_scalar($value) ? trim((string) wp_unslash($value)) : '';
+		if($value === '' || !is_numeric($value)) {
+			return '';
+		}
+		return $value;
+	}
+}
+
+if ( ! function_exists('wdk_sanitize_request_date'))
+{
+	/**
+	 * Accept only a strict calendar date (Y-m-d or Y/m/d or d.m.Y).
+	 *
+	 * @param mixed $value Raw request value.
+	 * @return string
+	 */
+	function wdk_sanitize_request_date($value = '')
+	{
+		$value = is_scalar($value) ? trim((string) wp_unslash($value)) : '';
+		if($value === '') {
+			return '';
+		}
+
+		$formats = array(
+			'Y-m-d',
+			'Y/m/d',
+			'd.m.Y',
+			'm/d/Y',
+			'd-m-Y',
+			'Y-m-d H:i:s',
+			'Y-m-d H:i',
+			'Y/m/d H:i',
+			'd.m.Y H:i',
+			'm/d/Y H:i',
+		);
+		foreach($formats as $format) {
+			$dt = \DateTime::createFromFormat($format, $value);
+			if($dt && $dt->format($format) === $value) {
+				return $value;
+			}
+		}
+
+		return '';
+	}
+}
+
+if ( ! function_exists('wdk_allowed_agent_meta_fields'))
+{
+	/**
+	 * Public agent profile fields that may be displayed on the front end.
+	 *
+	 * @return array
+	 */
+	function wdk_allowed_agent_meta_fields()
+	{
+		return array(
+			'' => __('Not Selected', 'wpdirectorykit'),
+			'display_name' => __('Display Name', 'wpdirectorykit'),
+			'wdk_phone' => __('Phone', 'wpdirectorykit'),
+			'user_email' => __('Email', 'wpdirectorykit'),
+			'user_url' => __('Url', 'wpdirectorykit'),
+			'description' => __('Bio', 'wpdirectorykit'),
+			'wdk_facebook' => __('Facebook', 'wpdirectorykit'),
+			'wdk_youtube' => __('Youtube', 'wpdirectorykit'),
+			'wdk_address' => __('Address', 'wpdirectorykit'),
+			'wdk_country' => __('Country', 'wpdirectorykit'),
+			'wdk_city' => __('City', 'wpdirectorykit'),
+			'wdk_position_title' => __('Position Title', 'wpdirectorykit'),
+			'wdk_linkedin' => __('Linkedin', 'wpdirectorykit'),
+			'wdk_twitter' => __('Twitter', 'wpdirectorykit'),
+			'wdk_telegram' => __('Telegram', 'wpdirectorykit'),
+			'wdk_whatsapp' => __('WhatsApp', 'wpdirectorykit'),
+			'wdk_viber' => __('Viber', 'wpdirectorykit'),
+			'wdk_iban' => __('IBAN', 'wpdirectorykit'),
+			'wdk_company_name' => __('Company name', 'wpdirectorykit'),
+			'agency_name' => __('Agency Name', 'wpdirectorykit'),
+			'wdk_whatsapp_message' => __('WhatsApp Message', 'wpdirectorykit'),
+		);
+	}
+}
+
+if ( ! function_exists('wdk_get_user_field_safe'))
+{
+	/**
+	 * Read a WP_User / user-like value only when the field is allow-listed.
+	 *
+	 * @param object|array $userdata User data.
+	 * @param string       $field    Field key.
+	 * @param mixed        $default  Default value.
+	 * @return mixed
+	 */
+	function wdk_get_user_field_safe($userdata, $field = '', $default = '')
+	{
+		$field = is_string($field) ? $field : '';
+		$allowed = array_keys(wdk_allowed_agent_meta_fields());
+		$blocked = array('user_pass', 'user_activation_key', 'user_status', 'user_login', 'user_nicename');
+
+		if($field === '' || !in_array($field, $allowed, true) || in_array($field, $blocked, true)) {
+			return $default;
+		}
+
+		return wmvc_show_data($field, $userdata, $default, TRUE, TRUE);
+	}
+}
+
+if ( ! function_exists('wdk_sanitize_html_tag'))
+{
+	/**
+	 * Allow only a fixed set of HTML tags for widget wrappers.
+	 *
+	 * @param mixed  $tag     Requested tag.
+	 * @param string $default Fallback tag.
+	 * @return string
+	 */
+	function wdk_sanitize_html_tag($tag = 'span', $default = 'span')
+	{
+		$tag = is_string($tag) ? strtolower(trim($tag)) : '';
+		$allowed = array('span', 'div', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6');
+		if(in_array($tag, $allowed, true)) {
+			return $tag;
+		}
+		return $default;
+	}
+}
+
 if ( ! function_exists('wdk_filter_decimal'))
 {
 	function wdk_filter_decimal($string = '')

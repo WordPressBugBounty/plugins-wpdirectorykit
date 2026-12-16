@@ -25,7 +25,7 @@ if(!empty($query_type) && $query_type !='min_max')
     $field_key .='_'.$query_type;
 
 if(isset($_GET[$field_key])) {
-    $field_value = sanitize_text_field(wp_unslash($_GET[$field_key]));
+    $field_value = sanitize_text_field(str_replace(array('[', ']'), '', wp_unslash($_GET[$field_key])));
 }
 
 if($query_type =='min')
@@ -39,6 +39,6 @@ wdk_search_fields_toggle();
 <div class="wdk-field wdk-col wdk_search_<?php echo esc_attr($field_key);?> <?php echo esc_attr(wmvc_show_data('field_type', $field_data)); ?> <?php echo esc_attr(wmvc_show_data('class', $field_data)); ?> wdk_field_id_<?php echo esc_attr(wmvc_show_data('idfield',$field_data));?>">
     <label class="wdk-field-label"><?php echo esc_html(wmvc_show_data('field_label', $field_data)); ?></label>
     <div class="wdk-field-group">
-        <input class="wdk-control" name="<?php echo esc_attr($field_key); ?>" type="text" id="<?php echo esc_attr($field_attr_id); ?>" value="<?php echo esc_attr($field_value); ?>" placeholder="<?php echo esc_attr(trim($placeholder));?>">
+        <input class="wdk-control" name="<?php echo esc_attr($field_key); ?>" type="text" id="<?php echo esc_attr($field_attr_id); ?>" value="<?php echo wdk_esc_attr_noshortcode($field_value); ?>" placeholder="<?php echo esc_attr(trim($placeholder));?>">
     </div>
 </div>

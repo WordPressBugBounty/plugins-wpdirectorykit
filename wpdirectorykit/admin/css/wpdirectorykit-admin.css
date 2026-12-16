@@ -4004,6 +4004,14 @@ body .select2-container--default.select2-container--focus .select2-selection--mu
   line-height: 1.6;
 }
 
+.wdk-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
 .wdk-empty-state__button {
   display: inline-flex;
   align-items: center;

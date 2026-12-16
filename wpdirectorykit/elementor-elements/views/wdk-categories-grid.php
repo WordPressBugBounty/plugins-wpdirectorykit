@@ -68,7 +68,7 @@ $results_page = get_permalink($results_page);
 <script>
  jQuery(document).ready(function($){
             $('#wdk_el_<?php echo esc_html($id_element);?> .wdk-carousel_ini').slick({
-                <?php if(!empty($results) && wmvc_show_data('layout_carousel_columns', $settings,1) < wmvc_count($results)):?>
+                <?php if(!empty($results) && wmvc_show_data('layout_carousel_columns', $settings, 1, TRUE, TRUE) < wmvc_count($results)):?>
                 dots: true,
                 <?php else:?>
                 dots: false,
@@ -81,16 +81,16 @@ $results_page = get_permalink($results_page);
                     variableWidth: true,
                 <?php endif;?>
                 speed: '<?php echo esc_html($settings['layout_carousel_speed'], '100');?>',
-                slidesToShow: <?php echo esc_html(wmvc_show_data('layout_carousel_columns', $settings, 1));?>,
-                slidesToScroll: <?php echo esc_html(wmvc_show_data('layout_carousel_columns', $settings,1));?>,
-                <?php if(!empty(wmvc_show_data('layout_carousel_is_infinite', $settings))):?>
-                infinite: <?php echo esc_html(wmvc_show_data('layout_carousel_is_infinite', $settings, 'true'));?>,
+                slidesToShow: <?php echo wdk_js_setting_int('layout_carousel_columns', $settings, 1);?>,
+                slidesToScroll: <?php echo wdk_js_setting_int('layout_carousel_columns', $settings, 1);?>,
+                <?php if(!empty(wmvc_show_data('layout_carousel_is_infinite', $settings, '', TRUE, TRUE))):?>
+                infinite: <?php echo wdk_js_setting_bool('layout_carousel_is_infinite', $settings, 'true');?>,
                 <?php endif;?>
-                <?php if(!empty(wmvc_show_data('layout_carousel_is_autoplay', $settings))):?>
-                autoplay: <?php echo esc_html(wmvc_show_data('layout_carousel_is_autoplay', $settings, 'false'));?>,
-                autoplaySpeed: <?php echo esc_html(wmvc_show_data('layout_carousel_autoplaySpeed', $settings, '1500'));?>,
+                <?php if(!empty(wmvc_show_data('layout_carousel_is_autoplay', $settings, '', TRUE, TRUE))):?>
+                autoplay: <?php echo wdk_js_setting_bool('layout_carousel_is_autoplay', $settings, 'false');?>,
+                autoplaySpeed: <?php echo wdk_js_setting_int('layout_carousel_autoplaySpeed', $settings, '1500');?>,
                 <?php endif;?>
-                <?php if(wmvc_show_data('layout_carousel_columns', $settings, 1) == 1 && in_array($settings['layout_carousel_animation_style'], ['fade','fade_in_in'])):?>
+                <?php if(wmvc_show_data('layout_carousel_columns', $settings, 1, TRUE, TRUE) == 1 && in_array($settings['layout_carousel_animation_style'], ['fade','fade_in_in'])):?>
                 fade: true,
                 <?php endif;?>
                 cssEase: '<?php echo esc_html($settings['layout_carousel_cssease'], 'linear');?>',

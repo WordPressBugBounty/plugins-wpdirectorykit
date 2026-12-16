@@ -44,7 +44,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                             $used_fields [$meta['meta_field']] = true;
                         ?>
                         <?php
-                            $value = wmvc_show_data($meta['meta_field'], $listing_agency['userdata']);
+                            $value = wdk_get_user_field_safe($listing_agency['userdata'], isset($meta['meta_field']) ? $meta['meta_field'] : '');
                             if(empty($value)) continue;
                         ?>
                         <?php if(filter_var($value, FILTER_VALIDATE_EMAIL) !== FALSE):?>
@@ -60,7 +60,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                         <?php elseif(strpos($meta['meta_field'],'telegram') !== FALSE):?>
                             <div class="meta-item <?php echo esc_html($meta['meta_field']);?>"><a href="<?php echo esc_url($value);?>"><i class="fa fa-telegram"></i><?php echo esc_html($value);?></a></div>
                         <?php elseif(strpos($meta['meta_field'],'whatsapp') !== FALSE):?>
-                            <div class="meta-item <?php echo esc_html($meta['meta_field']);?>"><a target="_blank" href="//wa.me/<?php echo esc_attr(wdk_filter_phone($value));?><?php echo '?text=' . rawurlencode(wdk_server_current_url()) . '%20' . ( ! empty(wmvc_show_data('wdk_whatsapp_message', $userdata)) ? rawurlencode(wmvc_show_data('wdk_whatsapp_message', $userdata, '')) : '' ); ?>"><i class="fa fa-whatsapp"></i><?php echo esc_html($value);?></a></div>
+                            <div class="meta-item <?php echo esc_html($meta['meta_field']);?>"><a target="_blank" href="//wa.me/<?php echo esc_attr(wdk_filter_phone($value));?><?php echo '?text=' . rawurlencode(wdk_server_current_url()) . '%20' . ( ! empty(wdk_get_user_field_safe($listing_agency['userdata'], 'wdk_whatsapp_message')) ? rawurlencode(wdk_get_user_field_safe($listing_agency['userdata'], 'wdk_whatsapp_message')) : '' ); ?>"><i class="fa fa-whatsapp"></i><?php echo esc_html($value);?></a></div>
                         <?php elseif(strpos($meta['meta_field'],'viber') !== FALSE):?>
                             <div class="meta-item <?php echo esc_html($meta['meta_field']);?>"><a href="viber://chat?number=<?php echo esc_attr(wdk_filter_phone($value));?>"><i class="fab fa-viber"></i><?php echo esc_html($value);?></a></div>
                         <?php elseif(filter_var($value, FILTER_VALIDATE_URL) !== FALSE):?>
@@ -110,7 +110,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 $used_fields [$meta['meta_field']] = true;
                             ?>
                             <?php
-                                $value = wmvc_show_data($meta['meta_field'], $userdata);
+                                $value = wdk_get_user_field_safe($userdata, isset($meta['meta_field']) ? $meta['meta_field'] : '');
                                 if(empty($value)) continue;
                             ?>
                             <?php if(filter_var($value, FILTER_VALIDATE_EMAIL) !== FALSE):?>
@@ -127,7 +127,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 <div class="meta-item <?php echo esc_html($meta['meta_field']);?>"><a href="<?php echo esc_url($value);?>"><i class="fa fa-telegram"></i><?php echo esc_html($value);?></a></div>
                             <?php elseif(strpos($meta['meta_field'],'whatsapp') !== FALSE):?>
                                 <div class="meta-item <?php echo esc_html($meta['meta_field']);?>">
-                                    <a href="https://wa.me/<?php echo esc_attr(wdk_filter_phone($value)); ?><?php echo '?text=' . rawurlencode(wdk_server_current_url()) . '%20' . ( ! empty(wmvc_show_data('wdk_whatsapp_message', $userdata)) ? rawurlencode(wmvc_show_data('wdk_whatsapp_message', $userdata, '')) : '' ); ?>">
+                                    <a href="https://wa.me/<?php echo esc_attr(wdk_filter_phone($value)); ?><?php echo '?text=' . rawurlencode(wdk_server_current_url()) . '%20' . ( ! empty(wdk_get_user_field_safe($userdata, 'wdk_whatsapp_message')) ? rawurlencode(wdk_get_user_field_safe($userdata, 'wdk_whatsapp_message')) : '' ); ?>">
                                         <i class="fa fa-whatsapp"></i><?php echo esc_html($value); ?>
                                     </a>
                                 </div>
@@ -186,7 +186,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                     $used_fields [$meta['meta_field']] = true;
                                 ?>
                                 <?php
-                                    $value = wmvc_show_data($meta['meta_field'], $userdata);
+                                    $value = wdk_get_user_field_safe($userdata, isset($meta['meta_field']) ? $meta['meta_field'] : '');
                                     if(empty($value)) continue;
                                 ?>
                                 <?php if(filter_var($value, FILTER_VALIDATE_EMAIL) !== FALSE):?>
@@ -202,7 +202,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 <?php elseif(strpos($meta['meta_field'],'telegram') !== FALSE):?>
                                     <div class="meta-item <?php echo esc_html($meta['meta_field']);?>"><a href="<?php echo esc_url($value);?>"><i class="fa fa-telegram"></i><?php echo esc_html($value);?></a></div>
                                 <?php elseif(strpos($meta['meta_field'],'whatsapp') !== FALSE):?>
-                                    <div class="meta-item <?php echo esc_html($meta['meta_field']);?>"><a target="_blank" href="//wa.me/<?php echo esc_attr(wdk_filter_phone($value));?><?php echo '?text=' . rawurlencode(wdk_server_current_url()) . '%20' . ( ! empty(wmvc_show_data('wdk_whatsapp_message', $userdata)) ? rawurlencode(wmvc_show_data('wdk_whatsapp_message', $userdata, '')) : '' ); ?>"><i class="fa fa-whatsapp"></i><?php echo esc_html($value);?></a></div>
+                                    <div class="meta-item <?php echo esc_html($meta['meta_field']);?>"><a target="_blank" href="//wa.me/<?php echo esc_attr(wdk_filter_phone($value));?><?php echo '?text=' . rawurlencode(wdk_server_current_url()) . '%20' . ( ! empty(wdk_get_user_field_safe($userdata, 'wdk_whatsapp_message')) ? rawurlencode(wdk_get_user_field_safe($userdata, 'wdk_whatsapp_message')) : '' ); ?>"><i class="fa fa-whatsapp"></i><?php echo esc_html($value);?></a></div>
                                 <?php elseif(strpos($meta['meta_field'],'viber') !== FALSE):?>
                                     <div class="meta-item <?php echo esc_html($meta['meta_field']);?>"><a href="viber://chat?number=<?php echo esc_attr(wdk_filter_phone($value));?>"><i class="fab fa-viber"></i><?php echo esc_html($value);?></a></div>
                                 <?php elseif(filter_var($value, FILTER_VALIDATE_URL) !== FALSE):?>

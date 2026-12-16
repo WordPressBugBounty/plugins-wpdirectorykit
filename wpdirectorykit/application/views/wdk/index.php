@@ -460,11 +460,17 @@ if (! defined('ABSPATH')) {
                                     ); ?>
                                 </p>
 
-                                <a class="button-primary"
-                                href="<?php echo esc_url(get_admin_url()) . "admin.php?page=wdk_listing"; ?>">
-                                    <span aria-hidden="true">+</span>
-                                    <?php echo esc_html__('Create Listing', 'wpdirectorykit'); ?>
-                                </a>
+                                <div class="wdk-empty-state__actions">
+                                    <a class="button button-primary"
+                                    href="<?php echo esc_url(get_admin_url() . 'admin.php?page=wdk_listing'); ?>">
+                                        <span aria-hidden="true">+</span>
+                                        <?php echo esc_html__('Create Listing', 'wpdirectorykit'); ?>
+                                    </a>
+                                    <a class="button button-primary"
+                                    href="<?php echo esc_url(get_admin_url() . 'admin.php?page=wdk_settings&function=import_demo'); ?>">
+                                        <?php echo esc_html__('Import Demo Data', 'wpdirectorykit'); ?>
+                                    </a>
+                                </div>
                             </div>
                         </td>
                     </tr>

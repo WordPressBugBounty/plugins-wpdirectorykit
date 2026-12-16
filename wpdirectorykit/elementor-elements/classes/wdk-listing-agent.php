@@ -151,11 +151,27 @@ class WdkListinAgent extends WdkElementorBase {
         $this->data['user_id'] = false;
 
         if($this->data['settings']['user_editor_disabled'] !='yes') {
-            if(wmvc_show_data('user_id_editor', $listing, '',TRUE, TRUE)) {
-                $this->data['user_id'] = wmvc_show_data('user_id_editor', $listing);
+            $user_id = intval(wmvc_show_data('user_id_editor', $listing, '', TRUE, TRUE));
+            if(!empty($user_id)) {
+                $this->data['user_id'] = $user_id;
                 // Get user data by user id
                 $this->data['userdata'] = get_userdata($this->data['user_id']);
             }
+        }
+
+        // Drop any repeater meta fields that are not allow-listed public agent fields.
+        if(!empty($this->data['settings']['meta_fields_list']) && is_array($this->data['settings']['meta_fields_list'])) {
+            $allowed_meta = array_keys(wdk_allowed_agent_meta_fields());
+            $blocked_meta = array('user_pass', 'user_activation_key', 'user_status', 'user_login', 'user_nicename');
+            $filtered_meta = array();
+            foreach($this->data['settings']['meta_fields_list'] as $meta) {
+                $meta_field = isset($meta['meta_field']) ? $meta['meta_field'] : '';
+                if($meta_field === '' || !in_array($meta_field, $allowed_meta, true) || in_array($meta_field, $blocked_meta, true)) {
+                    continue;
+                }
+                $filtered_meta[] = $meta;
+            }
+            $this->data['settings']['meta_fields_list'] = $filtered_meta;
         }
         
         $this->WMVC->model('listingusers_m');
@@ -467,28 +483,8 @@ class WdkListinAgent extends WdkElementorBase {
             ]
         );
 
-        $meta_fields = array(
-            '' => __('Not Selected', 'wpdirectorykit'),
-            'wdk_phone' => __('Phone', 'wpdirectorykit'),
-            'user_email' => __('Email', 'wpdirectorykit'),
-            'user_url' => __('Url', 'wpdirectorykit'),
-            'display_name' => __('Display Name', 'wpdirectorykit'),
-            'description' => __('Bio', 'wpdirectorykit'),
-            'wdk_facebook' => __('Facebook', 'wpdirectorykit'),
-            'wdk_youtube' => __('Youtube', 'wpdirectorykit'),
-            'wdk_address' => __('Address', 'wpdirectorykit'),
-            'wdk_country' => __('Country', 'wpdirectorykit'),
-            'wdk_city' => __('City', 'wpdirectorykit'),
-            'wdk_position_title' => __('Position Title', 'wpdirectorykit'),
-            'wdk_linkedin' => __('Linkedin', 'wpdirectorykit'),
-            'wdk_twitter' => __('Twitter', 'wpdirectorykit'),
-            'wdk_telegram' => __('Telegram', 'wpdirectorykit'),
-            'wdk_whatsapp' => __('WhatsApp', 'wpdirectorykit'),
-            'wdk_viber' => __('Viber', 'wpdirectorykit'),
-            'wdk_iban' => __('IBAN', 'wpdirectorykit'),
-            'wdk_company_name' => __('Company name', 'wpdirectorykit'),
-            'agency_name' => __('Agency Name', 'wpdirectorykit'),
-        );
+        $meta_fields = wdk_allowed_agent_meta_fields();
+        unset($meta_fields['wdk_whatsapp_message']);
 
         $repeater = new Repeater();
         $repeater->start_controls_tabs( 'meta_fields' );

@@ -34,7 +34,7 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query[$field_key])
 }
 
 if(isset($_GET[$field_key])) {
-    $field_value = sanitize_text_field(wp_unslash($_GET[$field_key]));
+    $field_value = sanitize_text_field(str_replace(array('[', ']'), '', wp_unslash($_GET[$field_key])));
 }
 
 $suffix = '';
@@ -71,12 +71,12 @@ wdk_search_fields_toggle();
                 <div class="wdk-col wdk-col-6">
                     <?php 
                     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                    echo wmvc_select_option($field_key.'_min' , (array(''=> __('Min', 'wpdirectorykit').' '.$placeholder) + $values), (isset($_GET[$field_key.'_min'])) ? esc_attr($_GET[$field_key.'_min']) : '', 'class="wdk-control"'); ?>
+                    echo wmvc_select_option($field_key.'_min' , (array(''=> __('Min', 'wpdirectorykit').' '.$placeholder) + $values), wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_min']) ? wp_unslash($_GET[$field_key.'_min']) : ''), 'class="wdk-control"'); ?>
                 </div>
                 <div class="wdk-col wdk-col-6">
                     <?php 
                     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                    echo wmvc_select_option($field_key.'_max',  (array(''=> __('Max', 'wpdirectorykit').' '.$placeholder) + $values), (isset($_GET[$field_key.'_max'])) ? esc_attr($_GET[$field_key.'_max']) : '', 'class="wdk-control"'); ?>
+                    echo wmvc_select_option($field_key.'_max',  (array(''=> __('Max', 'wpdirectorykit').' '.$placeholder) + $values), wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_max']) ? wp_unslash($_GET[$field_key.'_max']) : ''), 'class="wdk-control"'); ?>
                 </div>
             </div>
         <?php else:?>

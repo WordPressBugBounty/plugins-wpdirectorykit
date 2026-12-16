@@ -32,11 +32,11 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query[$field_key.'
 }
 
 if(isset($_GET[$field_key.'_from'])) {
-    $field_value_from = sanitize_text_field(wp_unslash($_GET[$field_key.'_from']));
+    $field_value_from = wdk_sanitize_request_date($_GET[$field_key.'_from']);
 }
 
 if(isset($_GET[$field_key.'_to'])) {
-    $field_value_to = sanitize_text_field(wp_unslash($_GET[$field_key.'_to']));
+    $field_value_to = wdk_sanitize_request_date($_GET[$field_key.'_to']);
 }
 
 wdk_search_fields_toggle();
@@ -59,10 +59,10 @@ if(get_option('wdk_bookings_is_hours_enabled')) {
     <div class="wdk-field-group">
         <div class="wdk-row min_max_row">
             <div class="wdk-col wdk-col-6" style="width: 50%;">
-                <input inputmode="none" autocomplete="off"  class="wdk-control <?php echo esc_attr($date_class );?> date_from center" <?php if(get_option('wdk_bookings_calendar_single')):?> data-wdksingle = 'true' <?php endif; ?> name="<?php echo esc_attr($field_key); ?>_from" type="text" id="<?php echo esc_attr($field_attr_id.'_from'); ?>" value="<?php echo esc_attr($field_value_from); ?>" placeholder="<?php echo esc_attr($placeholder_from);?>">
+                <input inputmode="none" autocomplete="off"  class="wdk-control <?php echo esc_attr($date_class );?> date_from center" <?php if(get_option('wdk_bookings_calendar_single')):?> data-wdksingle = 'true' <?php endif; ?> name="<?php echo esc_attr($field_key); ?>_from" type="text" id="<?php echo esc_attr($field_attr_id.'_from'); ?>" value="<?php echo wdk_esc_attr_noshortcode($field_value_from); ?>" placeholder="<?php echo esc_attr($placeholder_from);?>">
             </div>
             <div class="wdk-col wdk-col-6" style="width: 50%;">
-                <input inputmode="none" autocomplete="off"  class="wdk-control <?php echo esc_attr($date_class );?> date_to center" <?php if(get_option('wdk_bookings_calendar_single')):?> data-wdksingle = 'true' <?php endif; ?> name="<?php echo esc_attr($field_key); ?>_to" type="text" id="<?php echo esc_attr($field_attr_id.'_to'); ?>" value="<?php echo esc_attr($field_value_to); ?>" placeholder="<?php echo esc_attr($placeholder_to);?>">
+                <input inputmode="none" autocomplete="off"  class="wdk-control <?php echo esc_attr($date_class );?> date_to center" <?php if(get_option('wdk_bookings_calendar_single')):?> data-wdksingle = 'true' <?php endif; ?> name="<?php echo esc_attr($field_key); ?>_to" type="text" id="<?php echo esc_attr($field_attr_id.'_to'); ?>" value="<?php echo wdk_esc_attr_noshortcode($field_value_to); ?>" placeholder="<?php echo esc_attr($placeholder_to);?>">
             </div>
         </div>
     </div>

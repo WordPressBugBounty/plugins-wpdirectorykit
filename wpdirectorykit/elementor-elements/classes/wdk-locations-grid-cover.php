@@ -142,6 +142,7 @@ class WdkLocationsGridCover extends WdkElementorBase {
                     $locations_ids [] = (int)$location['location_id'];
                 }
             }
+            $locations_ids = wdk_sanitize_id_list($locations_ids);
             
             /* where in */
             if(!empty($locations_ids)){

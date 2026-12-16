@@ -155,30 +155,42 @@ class WdkListingAgentField extends WdkElementorBase {
 
         if(!Plugin::$instance->editor->is_edit_mode()){
             $this->WMVC->model('listing_m');
-            if($this->data['settings']['index_user'] == 0) {
-                $listing = $this->WMVC->listing_m->get($wdk_listing_id, TRUE);
-                if($listing && !empty(wmvc_show_data('user_id_editor', $listing)) ) {
-                    $userdata = get_userdata(wmvc_show_data('user_id_editor', $listing));
-                    if($userdata && !empty(wmvc_show_data($this->data['settings']['field_id'], $userdata))) {
-                        $this->data['field_value'] = wmvc_show_data($this->data['settings']['field_id'], $userdata);
+            $field_id = isset($this->data['settings']['field_id']) ? $this->data['settings']['field_id'] : '';
+
+            if(!empty($field_id) && !empty($wdk_listing_id)) {
+                if($this->data['settings']['index_user'] == 0) {
+                    $listing = $this->WMVC->listing_m->get($wdk_listing_id, TRUE);
+                    $user_id = intval(wmvc_show_data('user_id_editor', $listing, '', TRUE, TRUE));
+                    if($listing && !empty($user_id) ) {
+                        $userdata = get_userdata($user_id);
+                        if($userdata) {
+                            $field_value = wdk_get_user_field_safe($userdata, $field_id, '');
+                            if($field_value !== '') {
+                                $this->data['field_value'] = $field_value;
+                            }
+                        }
                     }
-                }
-            } else {
+                } else {
 
-                $this->WMVC->model('listingusers_m');
+                    $this->WMVC->model('listingusers_m');
 
-                $this->WMVC->db->limit(1);
-                $this->WMVC->db->offset($this->data['settings']['index_user']-1);
-    
-                $listing_alt_agents = $this->WMVC->listingusers_m->get($wdk_listing_id);
-                if(!empty($listing_alt_agents)) {
-                    $listing_alt_agents = current($listing_alt_agents);
-                    $userdata = get_userdata(wmvc_show_data('user_id', $listing_alt_agents));
-                    if($userdata && !empty(wmvc_show_data($this->data['settings']['field_id'], $userdata))) {
-                        $this->data['field_value'] = wmvc_show_data($this->data['settings']['field_id'], $userdata);
+                    $this->WMVC->db->limit(1);
+                    $this->WMVC->db->offset($this->data['settings']['index_user']-1);
+        
+                    $listing_alt_agents = $this->WMVC->listingusers_m->get($wdk_listing_id);
+                    if(!empty($listing_alt_agents)) {
+                        $listing_alt_agents = current($listing_alt_agents);
+                        $user_id = intval(wmvc_show_data('user_id', $listing_alt_agents, '', TRUE, TRUE));
+                        $userdata = get_userdata($user_id);
+                        if($userdata) {
+                            $field_value = wdk_get_user_field_safe($userdata, $field_id, '');
+                            if($field_value !== '') {
+                                $this->data['field_value'] = $field_value;
+                            }
+                        }
                     }
-                }
 
+                }
             }
 
         }
@@ -202,6 +214,12 @@ class WdkListingAgentField extends WdkElementorBase {
     }
 
 
+    private function get_allowed_agent_meta_fields() {
+        $fields = wdk_allowed_agent_meta_fields();
+        unset($fields['wdk_whatsapp_message']);
+        return $fields;
+    }
+
     private function generate_controls_conf() {
         $this->start_controls_section(
             'tab_conf_main_section',
@@ -211,28 +229,7 @@ class WdkListingAgentField extends WdkElementorBase {
             ]
         );
 
-        $meta_fields = array(
-            '' => __('Not Selected', 'wpdirectorykit'),
-            'display_name' => __('Display Name', 'wpdirectorykit'),
-            'wdk_phone' => __('Phone', 'wpdirectorykit'),
-            'user_email' => __('Email', 'wpdirectorykit'),
-            'user_url' => __('Url', 'wpdirectorykit'),
-            'description' => __('Bio', 'wpdirectorykit'),
-            'wdk_facebook' => __('Facebook', 'wpdirectorykit'),
-            'wdk_youtube' => __('Youtube', 'wpdirectorykit'),
-            'wdk_address' => __('Address', 'wpdirectorykit'),
-            'wdk_country' => __('Country', 'wpdirectorykit'),
-            'wdk_city' => __('City', 'wpdirectorykit'),
-            'wdk_position_title' => __('Position Title', 'wpdirectorykit'),
-            'wdk_linkedin' => __('Linkedin', 'wpdirectorykit'),
-            'wdk_twitter' => __('Twitter', 'wpdirectorykit'),
-            'wdk_telegram' => __('Telegram', 'wpdirectorykit'),
-            'wdk_whatsapp' => __('WhatsApp', 'wpdirectorykit'),
-            'wdk_viber' => __('Viber', 'wpdirectorykit'),
-            'wdk_iban' => __('IBAN', 'wpdirectorykit'),
-            'wdk_company_name' => __('Company name', 'wpdirectorykit'),
-            'agency_name' => __('Agency Name', 'wpdirectorykit'),
-        );
+        $meta_fields = $this->get_allowed_agent_meta_fields();
 
         $this->add_control(
             'field_id',

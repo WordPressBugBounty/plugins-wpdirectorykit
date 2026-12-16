@@ -152,10 +152,11 @@ class WdkListingAgentAvatar extends WdkElementorBase {
             $this->WMVC->model('listing_m');
             if($this->data['settings']['index_user'] == 0) {
                 $listing = $this->WMVC->listing_m->get($wdk_listing_id, TRUE);
-                if($listing && wmvc_show_data('user_id_editor', $listing)) {
-                    $userdata = get_userdata(wmvc_show_data('user_id_editor', $listing));
+                $user_id = intval(wmvc_show_data('user_id_editor', $listing, '', TRUE, TRUE));
+                if($listing && !empty($user_id)) {
+                    $userdata = get_userdata($user_id);
                     if($userdata) {
-                        $this->data['user_id'] = wmvc_show_data('user_id_editor', $listing);
+                        $this->data['user_id'] = $user_id;
                         $this->data['userdata'] = $userdata;
                         $this->data['user_avatar_url'] = get_avatar_url($this->data['user_id']);
                     }
@@ -170,9 +171,10 @@ class WdkListingAgentAvatar extends WdkElementorBase {
                 $listing_alt_agents = $this->WMVC->listingusers_m->get($wdk_listing_id);
                 if(!empty($listing_alt_agents)) {
                     $listing_alt_agents = current($listing_alt_agents);
-                    $userdata = get_userdata(wmvc_show_data('user_id', $listing_alt_agents));
+                    $user_id = intval(wmvc_show_data('user_id', $listing_alt_agents, '', TRUE, TRUE));
+                    $userdata = get_userdata($user_id);
                     if($userdata) {
-                        $this->data['user_id'] = wmvc_show_data('user_id', $listing_alt_agents);
+                        $this->data['user_id'] = $user_id;
                         $this->data['userdata'] = $userdata;
                         $this->data['user_avatar_url'] = get_avatar_url($this->data['user_id']);
                     }

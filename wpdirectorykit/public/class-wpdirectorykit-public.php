@@ -298,10 +298,30 @@ class Wpdirectorykit_Public {
 		if(isset($_POST['page']))$page = sanitize_text_field($_POST['page']);
 		if(isset($_POST['function']))$function = sanitize_text_field($_POST['function']);
 
-		/* protect access only to ajax controller */
-		if($page != 'wdk_frontendajax' && $page != 'wdk_backendajax') {
+		/* Public AJAX may only reach the frontend ajax controller. */
+		if($page !== 'wdk_frontendajax') {
 			exit(esc_html__('Access denied','wpdirectorykit'));
-		} 
+		}
+
+		$allowed_functions = array(
+			'map_infowindow',
+			'treefieldid',
+			'treefieldid_checkboxes',
+			'select_2_ajax',
+			'select_2_ajax_user',
+			'wdk_tree_dropdowns',
+			'search_suggestion',
+			'booking_price_calculate',
+			'loading_listings',
+			'suggestion_locations',
+			'suggestion_categories',
+			'suggestion_db_field',
+			'select_2_ajax_field_db_suggestion',
+		);
+
+		if(!in_array($function, $allowed_functions, true)) {
+			exit(esc_html__('Access denied','wpdirectorykit'));
+		}
 
 		$WMVC = &wdk_get_instance();
 		$WMVC->load_controller($page, $function, array());

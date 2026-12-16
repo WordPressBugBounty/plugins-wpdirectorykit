@@ -29,7 +29,7 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query[$field_key])
 }
     
 if(isset($_GET[$field_key])) {
-    $field_value = sanitize_text_field(wp_unslash($_GET[$field_key]));
+    $field_value = wdk_sanitize_request_date($_GET[$field_key]);
 }
 
 if($query_type =='min')
@@ -51,14 +51,14 @@ wdk_search_fields_toggle();
         <?php if($query_type == 'min_max'):?>
             <div class="wdk-row min_max_row">
                 <div class="wdk-col wdk-col-6">
-                    <input class="wdk-control wdk-fielddate" name="<?php echo esc_attr($field_key.'_min'); ?>" type="text" id="<?php echo esc_attr($field_attr_id.'_min'); ?>" value="<?php echo (isset($_GET[$field_key.'_min'])) ? esc_attr($_GET[$field_key.'_min']) : ''; ?>" placeholder="<?php echo esc_attr__('Min','wpdirectorykit').' '.esc_attr(trim($placeholder));?>">
+                    <input class="wdk-control wdk-fielddate" name="<?php echo esc_attr($field_key.'_min'); ?>" type="text" id="<?php echo esc_attr($field_attr_id.'_min'); ?>" value="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_min']) ? wdk_sanitize_request_date($_GET[$field_key.'_min']) : ''); ?>" placeholder="<?php echo esc_attr__('Min','wpdirectorykit').' '.esc_attr(trim($placeholder));?>">
                 </div>
                 <div class="wdk-col wdk-col-6">
-                    <input class="wdk-control wdk-fielddate" name="<?php echo esc_attr($field_key.'_max'); ?>" type="text" id="<?php echo esc_attr($field_attr_id.'_max'); ?>" value="<?php echo (isset($_GET[$field_key.'_max'])) ? esc_attr($_GET[$field_key.'_max']) : ''; ?>" placeholder="<?php echo esc_attr__('Max','wpdirectorykit').' '.esc_attr(trim($placeholder));?>">
+                    <input class="wdk-control wdk-fielddate" name="<?php echo esc_attr($field_key.'_max'); ?>" type="text" id="<?php echo esc_attr($field_attr_id.'_max'); ?>" value="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_max']) ? wdk_sanitize_request_date($_GET[$field_key.'_max']) : ''); ?>" placeholder="<?php echo esc_attr__('Max','wpdirectorykit').' '.esc_attr(trim($placeholder));?>">
                 </div>
             </div>
         <?php else:?>
-            <input class="wdk-control wdk-fielddate" name="<?php echo esc_attr($field_key); ?>" type="text" id="<?php echo esc_attr($field_attr_id); ?>" value="<?php echo esc_attr($field_value); ?>" placeholder="<?php echo esc_attr(trim($placeholder));?>">
+            <input class="wdk-control wdk-fielddate" name="<?php echo esc_attr($field_key); ?>" type="text" id="<?php echo esc_attr($field_attr_id); ?>" value="<?php echo wdk_esc_attr_noshortcode($field_value); ?>" placeholder="<?php echo esc_attr(trim($placeholder));?>">
         <?php endif;?>
     </div>
 </div>

@@ -38,8 +38,12 @@ if ( ! defined( 'ABSPATH' ) ) {
             " > 
         </div>
         <form action="" class="wdk-search-form map" style="wdk-hidden">
-            <input name="rectangle_ne" type="hidden" class="wdk-hidden" value="<?php echo isset($_GET['rectangle_ne']) ? esc_attr(sanitize_text_field(wp_unslash($_GET['rectangle_ne']))) : '';?>"/>
-            <input name="rectangle_sw" type="hidden" class="wdk-hidden" value="<?php echo isset($_GET['rectangle_sw']) ? esc_attr(sanitize_text_field(wp_unslash($_GET['rectangle_sw']))) : '';?>"/>
+            <?php
+                $rectangle_ne = isset($_GET['rectangle_ne']) ? wdk_sanitize_gps_pair($_GET['rectangle_ne']) : '';
+                $rectangle_sw = isset($_GET['rectangle_sw']) ? wdk_sanitize_gps_pair($_GET['rectangle_sw']) : '';
+            ?>
+            <input name="rectangle_ne" type="hidden" class="wdk-hidden" value="<?php echo esc_attr($rectangle_ne);?>"/>
+            <input name="rectangle_sw" type="hidden" class="wdk-hidden" value="<?php echo esc_attr($rectangle_sw);?>"/>
         </form>
     </div>
 </div>
@@ -111,11 +115,13 @@ if (!$is_edit_mode)
             let drawMap = wdk_map_draw(wdk_map, null, <?php if(isset($settings['enable_rectangle_auto_search']) && $settings['enable_rectangle_auto_search'] != 'yes'):?>false<?php else:?>true<?php endif;?>);
 
             // define rectangle geographical bounds
-            <?php if(isset($_GET['rectangle_ne']) && isset($_GET['rectangle_sw'])) :?>
-                <?php if(wdk_is_gps($_GET['rectangle_ne']) && wdk_is_gps($_GET['rectangle_sw']))  :?>
-                    var bounds = [[<?php echo isset($_GET['rectangle_ne']) ? esc_attr(sanitize_text_field(wp_unslash($_GET['rectangle_ne']))) : '';?>], [<?php echo isset($_GET['rectangle_sw']) ? esc_attr(sanitize_text_field(wp_unslash($_GET['rectangle_sw']))) : '';?>]];
+            <?php if(!empty($rectangle_ne) && !empty($rectangle_sw)) :?>
+                <?php
+                    $ne_parts = array_map('floatval', explode(',', $rectangle_ne));
+                    $sw_parts = array_map('floatval', explode(',', $rectangle_sw));
+                ?>
+                    var bounds = [<?php echo wp_json_encode($ne_parts); ?>, <?php echo wp_json_encode($sw_parts); ?>];
                     drawMap.drawOuther(bounds);
-                <?php endif;?>
             <?php endif;?>
         <?php endif;?>
 
@@ -124,7 +130,7 @@ if (!$is_edit_mode)
         <?php elseif(!empty($settings['conf_custom_map_style']) && $settings['conf_custom_map_style'] !='custom'):?>
             <?php if($settings['conf_custom_map_style']=='google_map'):?>
                 <?php
-                    wp_enqueue_script('google-map-api', 'https://maps.googleapis.com/maps/api/js?key='.wmvc_show_data('google_map_key', $settings, ''));
+                    wp_enqueue_script('google-map-api', 'https://maps.googleapis.com/maps/api/js?key='.esc_attr(wmvc_show_data('google_map_key', $settings, '', TRUE, TRUE)));
                 ?>
                 var roadMutant = L.gridLayer
                     .googleMutant({
@@ -243,14 +249,14 @@ if (!$is_edit_mode)
                             'https://{s}.tile.thunderforest.com/pioneer/{z}/{x}/{y}.png',
                             'https://{s}.tile.thunderforest.com/neighbourhood/{z}/{x}/{y}.png',
                         ))):?>
-                var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('thunderforest_map_key', $settings, false)) ? '?apikey='.esc_js(wmvc_show_data('thunderforest_map_key', $settings)) : '';?>').addTo(wdk_map);
+                var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('thunderforest_map_key', $settings, false, TRUE, TRUE)) ? '?apikey='.esc_js(wmvc_show_data('thunderforest_map_key', $settings, '', TRUE, TRUE)) : '';?>').addTo(wdk_map);
             <?php elseif(in_array($settings['conf_custom_map_style'], array(
                             'https://{s}.tile.jawg.io/jawg-terrain/{z}/{x}/{y}{r}.png',
                             'https://{s}.tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png',
                             'https://{s}.tile.jawg.io/jawg-dark/{z}/{x}/{y}{r}.png',
                             'https://{s}.tile.jawg.io/jawg-light/{z}/{x}/{y}{r}.png',
                         ))):?>
-                var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('jawg_map_key', $settings, false)) ? '?access-token='.esc_js(wmvc_show_data('jawg_map_key', $settings)) : '';?>').addTo(wdk_map);
+                var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('jawg_map_key', $settings, false, TRUE, TRUE)) ? '?access-token='.esc_js(wmvc_show_data('jawg_map_key', $settings, '', TRUE, TRUE)) : '';?>').addTo(wdk_map);
             <?php else:?>
                 var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?>').addTo(wdk_map);
             <?php endif;?>
@@ -328,7 +334,7 @@ if (!$is_edit_mode)
         <?php endif;?>
         
         wdk_markers.push(wdk_generate_marker_ajax_popup('<?php echo esc_url(admin_url('admin-ajax.php'));?>','<?php echo esc_html(intval(wmvc_show_data('post_id', $listing, '', TRUE, TRUE)));?>','<?php echo esc_html($listing_lat);?>','<?php echo esc_html($listing_lng);?>',innerMarker, wdk_jpopup_customOptions, auto_marker_size
-                    , <?php if(wmvc_show_data('disable_cluster', $settings) == 'yes'):?> false<?php else:?> true <?php endif;?> <?php if(wmvc_show_data('custom_layout_id', $settings)):?>, <?php echo esc_js(wmvc_show_data('custom_layout_id', $settings));?> <?php endif;?>));
+                    , <?php if(wmvc_show_data('disable_cluster', $settings, false, TRUE, TRUE) == 'yes'):?> false<?php else:?> true <?php endif;?> <?php if(wmvc_show_data('custom_layout_id', $settings, '', TRUE, TRUE)):?>, <?php echo wdk_js_setting_int('custom_layout_id', $settings, 0);?> <?php endif;?>));
     <?php endforeach; ?> 
     wdk_map.addLayer(wdk_clusters);
     /* set center */

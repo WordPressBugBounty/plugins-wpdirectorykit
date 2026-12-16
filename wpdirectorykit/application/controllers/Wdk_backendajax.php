@@ -699,10 +699,15 @@ class Wdk_backendajax extends Winter_MVC_Controller
             $this->load->model('listing_m');
 
             
-            $this->db->where($this->db->prefix . 'wdk_listings.post_id IN(' . wdk_field_value('listing_related_ids', $listing_id) . ')', null, false);
-            $this->db->order_by('FIELD(' . $this->db->prefix . 'wdk_listings.post_id, ' . wdk_field_value('listing_related_ids', $listing_id) . ')');
-
-            $results = $this->listing_m->get();
+            $related_ids = wdk_sanitize_id_list(wdk_field_value('listing_related_ids', $listing_id));
+            if(empty($related_ids)) {
+                $results = array();
+            } else {
+                $ids_sql = implode(',', $related_ids);
+                $this->db->where($this->db->prefix . 'wdk_listings.post_id IN(' . $ids_sql . ')', null, false);
+                $this->db->order_by('FIELD(' . $this->db->prefix . 'wdk_listings.post_id, ' . $ids_sql . ')');
+                $results = $this->listing_m->get();
+            }
 
             foreach ($results as $sublisting) {
                 $_listing = array();

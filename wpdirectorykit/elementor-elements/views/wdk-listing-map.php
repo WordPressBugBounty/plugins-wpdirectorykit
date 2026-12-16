@@ -92,7 +92,7 @@ if (!$is_edit_mode)
         <?php elseif(!empty($settings['conf_custom_map_style']) && $settings['conf_custom_map_style'] !='custom'):?>
             <?php if($settings['conf_custom_map_style']=='google_map'):?>
                 <?php
-                    wp_enqueue_script('google-map-api', 'https://maps.googleapis.com/maps/api/js?key='.wmvc_show_data('google_map_key', $settings, ''));
+                    wp_enqueue_script('google-map-api', 'https://maps.googleapis.com/maps/api/js?key='.esc_attr(wmvc_show_data('google_map_key', $settings, '', TRUE, TRUE)));
                 ?>
                 var roadMutant = L.gridLayer
                     .googleMutant({
@@ -210,14 +210,14 @@ if (!$is_edit_mode)
                             'https://{s}.tile.thunderforest.com/pioneer/{z}/{x}/{y}.png',
                             'https://{s}.tile.thunderforest.com/neighbourhood/{z}/{x}/{y}.png',
                         ))):?>
-                    var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('thunderforest_map_key', $settings, false)) ? '?apikey='.esc_js(wmvc_show_data('thunderforest_map_key', $settings)) : '';?>').addTo(wdk_map);
+                    var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('thunderforest_map_key', $settings, false, TRUE, TRUE)) ? '?apikey='.esc_js(wmvc_show_data('thunderforest_map_key', $settings, '', TRUE, TRUE)) : '';?>').addTo(wdk_map);
                 <?php elseif(in_array($settings['conf_custom_map_style'], array(
                                 'https://{s}.tile.jawg.io/jawg-terrain/{z}/{x}/{y}{r}.png',
                                 'https://{s}.tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png',
                                 'https://{s}.tile.jawg.io/jawg-dark/{z}/{x}/{y}{r}.png',
                                 'https://{s}.tile.jawg.io/jawg-light/{z}/{x}/{y}{r}.png',
                             ))):?>
-                    var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('jawg_map_key', $settings, false)) ? '?access-token='.esc_js(wmvc_show_data('jawg_map_key', $settings)) : '';?>').addTo(wdk_map);
+                    var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('jawg_map_key', $settings, false, TRUE, TRUE)) ? '?access-token='.esc_js(wmvc_show_data('jawg_map_key', $settings, '', TRUE, TRUE)) : '';?>').addTo(wdk_map);
                 <?php else:?>
                     var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?>').addTo(wdk_map_<?php echo esc_html($id_element);?>);
                 <?php endif;?>

@@ -33,7 +33,7 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query[$field_key])
 }
 
 if(isset($_GET[$field_key])) {
-    $field_value = sanitize_text_field(wp_unslash($_GET[$field_key]));
+    $field_value = wdk_sanitize_request_numeric($_GET[$field_key]);
 }
 
 $suffix = '';
@@ -86,14 +86,14 @@ wdk_search_fields_toggle();
             <?php if($query_type == 'min_max'):?>
                 <div class="wdk-row min_max_row">
                     <div class="wdk-col wdk-col-6">
-                        <input class="wdk-control" name="<?php echo esc_attr($field_key.'_min'); ?>" type="number" id="<?php echo esc_attr($field_attr_id.'_min'); ?>" value="<?php echo (isset($_GET[$field_key.'_min'])) ? esc_attr(wmvc_xss_clean($_GET[$field_key.'_min'])) : ''; ?>" placeholder="<?php echo esc_attr__('Min','wpdirectorykit').' '.esc_attr(trim($placeholder)).' '.esc_attr($prefix.$suffix);?>">
+                        <input class="wdk-control" name="<?php echo esc_attr($field_key.'_min'); ?>" type="number" id="<?php echo esc_attr($field_attr_id.'_min'); ?>" value="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_min']) ? wdk_sanitize_request_numeric($_GET[$field_key.'_min']) : ''); ?>" placeholder="<?php echo esc_attr__('Min','wpdirectorykit').' '.esc_attr(trim($placeholder)).' '.esc_attr($prefix.$suffix);?>">
                     </div>
                     <div class="wdk-col wdk-col-6">
-                        <input class="wdk-control" name="<?php echo esc_attr($field_key.'_max'); ?>" type="number" id="<?php echo esc_attr($field_attr_id.'_max'); ?>" value="<?php echo (isset($_GET[$field_key.'_max'])) ? esc_attr(wmvc_xss_clean($_GET[$field_key.'_max'])) : ''; ?>" placeholder="<?php echo esc_attr__('Max','wpdirectorykit').' '.esc_attr(trim($placeholder)).' '.esc_attr($prefix.$suffix);?>">
+                        <input class="wdk-control" name="<?php echo esc_attr($field_key.'_max'); ?>" type="number" id="<?php echo esc_attr($field_attr_id.'_max'); ?>" value="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_max']) ? wdk_sanitize_request_numeric($_GET[$field_key.'_max']) : ''); ?>" placeholder="<?php echo esc_attr__('Max','wpdirectorykit').' '.esc_attr(trim($placeholder)).' '.esc_attr($prefix.$suffix);?>">
                     </div>
                 </div>
             <?php else:?>
-                <input class="wdk-control" name="<?php echo esc_attr($field_key); ?>" type="number" id="<?php echo esc_attr($field_attr_id); ?>" value="<?php echo esc_attr($field_value); ?>" placeholder="<?php echo esc_attr(trim($placeholder));?>">
+                <input class="wdk-control" name="<?php echo esc_attr($field_key); ?>" type="number" id="<?php echo esc_attr($field_attr_id); ?>" value="<?php echo wdk_esc_attr_noshortcode($field_value); ?>" placeholder="<?php echo esc_attr(trim($placeholder));?>">
             <?php endif;?>
         <?php else:?>
             <?php if($query_type == 'min_max'):?>
@@ -103,7 +103,7 @@ wdk_search_fields_toggle();
                             wmvc_select_option(
                                 $field_key.'_min',
                                 (array(''=> __('Min', 'wpdirectorykit').' '.$placeholder.$prefix.$suffix) + $values),
-                                (isset($_GET[$field_key.'_min'])) ? esc_attr($_GET[$field_key.'_min']) : '',
+                                wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_min']) ? wdk_sanitize_request_numeric($_GET[$field_key.'_min']) : ''),
                                 'class="wdk-control"'
                             ),
                             [
@@ -126,7 +126,7 @@ wdk_search_fields_toggle();
                             wmvc_select_option(
                                 $field_key.'_max',
                                 (array(''=> __('Max', 'wpdirectorykit').' '.$placeholder.$prefix.$suffix) + $values),
-                                (isset($_GET[$field_key.'_max'])) ? esc_attr($_GET[$field_key.'_max']) : '',
+                                wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_max']) ? wdk_sanitize_request_numeric($_GET[$field_key.'_max']) : ''),
                                 'class="wdk-control"'
                             ),
                             [

@@ -371,6 +371,11 @@ class MVC_Database {
 			{
 				if(empty($val))
 				{
+                    // Raw SQL keys must not contain statement terminators or comment markers.
+                    if(is_string($col) && preg_match('/;|--|\/\*|\*\//', $col)) {
+                        continue;
+                    }
+
                     if(substr($col,0,3) == 'OR ') // remove AND from before if exists
                     {
                         if(substr($sql_query, -5) == ' AND ')

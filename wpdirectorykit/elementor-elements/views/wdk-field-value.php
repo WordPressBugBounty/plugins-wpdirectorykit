@@ -123,15 +123,16 @@ if (! defined('ABSPATH')) {
                 </a>
 
             <?php else: ?>
-                <?php echo empty(wmvc_show_data('html_tag', $settings, 'span')) ? '<span>' : '<' . esc_html(wmvc_show_data('html_tag', $settings, 'span')) . '>'; ?>
+                <?php $html_tag = wdk_sanitize_html_tag(wmvc_show_data('html_tag', $settings, 'span', TRUE, TRUE), 'span'); ?>
+                <?php echo '<' . esc_html($html_tag) . '>'; ?>
                 <span class='prefix'><?php echo esc_html($field_prefix); ?></span>
 
 
                 <?php if (stripos($field_value, 'class="value"') !== FALSE): ?>
                     <?php echo wp_kses_post(wdk_filter_decimal($field_value)); ?>
                 <?php else: ?>
-                    <span class="value <?php if (wmvc_show_data('text_limit_per_line', $settings)): ?> wdk-stroke <?php endif; ?>">
-                        <?php if (wmvc_show_data('text_limit_worlds', $settings)): ?>
+                    <span class="value <?php if (wmvc_show_data('text_limit_per_line', $settings, '', TRUE, TRUE)): ?> wdk-stroke <?php endif; ?>">
+                        <?php if (wmvc_show_data('text_limit_worlds', $settings, '', TRUE, TRUE)): ?>
                             <?php echo wp_kses_post(wp_strip_all_tags(html_entity_decode(wp_trim_words($field_value, $settings['text_limit_worlds'], '...')))); ?>
                         <?php else: ?>
                             <?php echo wp_kses_post(wp_unslash(wdk_filter_decimal($field_value))); ?>
@@ -140,7 +141,7 @@ if (! defined('ABSPATH')) {
                 <?php endif; ?>
 
                 <span class='suffix'><?php echo esc_html($field_suffix); ?></span>
-                <?php echo empty(wmvc_show_data('html_tag', $settings, 'span')) ? '</span>' : '</' . esc_html(wmvc_show_data('html_tag', $settings, 'span')) . '>'; ?>
+                <?php echo '</' . esc_html($html_tag) . '>'; ?>
             <?php endif; ?>
         </div>
     <?php endif; ?>

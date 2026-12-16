@@ -1960,6 +1960,14 @@ body .select2-container--default.select2-container--focus .select2-selection--mu
         line-height: 1.6;
     }
 
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+
     &__button {
         display: inline-flex;
         align-items: center;

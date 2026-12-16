@@ -35,7 +35,12 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query[$field_key])
 }
 
 if(isset($_GET[$field_key])) {
-    $field_value = ($_GET[$field_key]);
+    $raw = wp_unslash($_GET[$field_key]);
+    if(is_array($raw)) {
+        $field_value = array_map(function($v){ return sanitize_text_field(str_replace(array('[',']'), '', $v)); }, $raw);
+    } else {
+        $field_value = sanitize_text_field(str_replace(array('[',']'), '', $raw));
+    }
 }
 
 $values = array();

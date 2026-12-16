@@ -166,6 +166,7 @@ class WdkElementorBase extends Widget_Base {
 	 * @access protected
 	 */
 	protected function render() {
+                $GLOBALS['wdk_force_skip_request_override'] = true;
                 $this->enqueue_styles_scripts();
                 $this->add_page_settings_css();
 	}
@@ -173,6 +174,7 @@ class WdkElementorBase extends Widget_Base {
         
         public function view($view_file = '', $element = NULL, $print = false)
         {
+            $GLOBALS['wdk_force_skip_request_override'] = true;
             if(empty($view_file)) return false;
             $file = false;
 

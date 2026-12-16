@@ -46,7 +46,7 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query['custom_cate
 }    
 
 if(isset($_GET[$field_key])) {
-    $field_value = ($_GET[$field_key]);
+    $field_value = is_array($_GET[$field_key]) ? wdk_sanitize_id_list(wp_unslash($_GET[$field_key])) : absint(wp_unslash($_GET[$field_key]));
 }
 
 $hide_fields = '';

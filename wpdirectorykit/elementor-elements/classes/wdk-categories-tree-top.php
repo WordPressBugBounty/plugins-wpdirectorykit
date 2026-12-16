@@ -137,6 +137,7 @@ class WdkCategoriesTreeTop extends WdkElementorBase {
                     $categories_ids [] = (int)$category['category_id'];
                 }
             }
+            $categories_ids = wdk_sanitize_id_list($categories_ids);
             /* where in */
             if(!empty($categories_ids)){
                 $this->WMVC->db->select($this->WMVC->{$controller.'_m'}->_table_name.'.*, COUNT('.$this->WMVC->listing_m->_table_name.'.post_id) AS listings_counter');
@@ -174,6 +175,7 @@ class WdkCategoriesTreeTop extends WdkElementorBase {
                         $categories_ids [] = (int)$category['category_id'];
                     }
                 }
+                $categories_ids = wdk_sanitize_id_list($categories_ids);
                 /* where in */
                 if(!empty($categories_ids)){
                     $this->WMVC->db->select($this->WMVC->{$controller.'_m'}->_table_name.'.*, COUNT('.$this->WMVC->listing_m->_table_name.'.post_id) AS listings_counter');

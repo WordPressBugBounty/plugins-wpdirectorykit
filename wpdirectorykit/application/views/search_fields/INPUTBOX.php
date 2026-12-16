@@ -34,7 +34,7 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query[$field_key])
 }
 
 if(isset($_GET[$field_key])) {
-    $field_value = sanitize_text_field(wp_unslash($_GET[$field_key]));
+    $field_value = sanitize_text_field(str_replace(array('[', ']'), '', wp_unslash($_GET[$field_key])));
 } elseif($field_key == 'field_search') {
     if(function_exists('run_wdk_geo') && (get_option('wdk_geo_autodetect_by_ip_enable') && !get_option('wdk_geo_autodetect_by_google_js_enable'))) {
         $user_locations = wdk_geo_get_locations();
@@ -63,10 +63,10 @@ wdk_search_fields_toggle();
         <?php if($query_type == 'min_max'):?>
             <div class="wdk-row min_max_row">
                 <div class="wdk-col wdk-col-6">
-                    <input class="wdk-control" name="<?php echo esc_attr($field_key.'_min'); ?>" type="text" id="<?php echo esc_attr($field_attr_id.'_min'); ?>" value="<?php echo (isset($_GET[$field_key.'_min'])) ? esc_attr($_GET[$field_key.'_min']) : ''; ?>" placeholder="<?php echo esc_attr__('Min','wpdirectorykit').' '.esc_attr(trim($placeholder));?>">
+                    <input class="wdk-control" name="<?php echo esc_attr($field_key.'_min'); ?>" type="text" id="<?php echo esc_attr($field_attr_id.'_min'); ?>" value="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_min']) ? wp_unslash($_GET[$field_key.'_min']) : ''); ?>" placeholder="<?php echo esc_attr__('Min','wpdirectorykit').' '.esc_attr(trim($placeholder));?>">
                 </div>
                 <div class="wdk-col wdk-col-6">
-                    <input class="wdk-control" name="<?php echo esc_attr($field_key.'_max'); ?>" type="text" id="<?php echo esc_attr($field_attr_id.'_max'); ?>" value="<?php echo (isset($_GET[$field_key.'_max'])) ? esc_attr($_GET[$field_key.'_max']) : ''; ?>" placeholder="<?php echo esc_attr__('Max','wpdirectorykit').' '.esc_attr(trim($placeholder));?>">
+                    <input class="wdk-control" name="<?php echo esc_attr($field_key.'_max'); ?>" type="text" id="<?php echo esc_attr($field_attr_id.'_max'); ?>" value="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_max']) ? wp_unslash($_GET[$field_key.'_max']) : ''); ?>" placeholder="<?php echo esc_attr__('Max','wpdirectorykit').' '.esc_attr(trim($placeholder));?>">
                 </div>
             </div>
         <?php else:?>
@@ -75,7 +75,7 @@ wdk_search_fields_toggle();
                     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
                     echo wdk_select_db_field_ajax($field_key, NULL, $placeholder, wmvc_show_data('idfield',$field_data));?>
             <?php else:?>
-                <input class="wdk-control" name="<?php echo esc_attr($field_key); ?>" type="text" id="<?php echo esc_attr($field_attr_id); ?>" value="<?php echo esc_attr($field_value); ?>" placeholder="<?php echo esc_attr(trim($placeholder));?>">
+                <input class="wdk-control" name="<?php echo esc_attr($field_key); ?>" type="text" id="<?php echo esc_attr($field_attr_id); ?>" value="<?php echo wdk_esc_attr_noshortcode($field_value); ?>" placeholder="<?php echo esc_attr(trim($placeholder));?>">
             <?php endif;?>
         <?php endif;?>
     </div>

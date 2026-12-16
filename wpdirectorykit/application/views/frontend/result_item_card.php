@@ -206,12 +206,12 @@ class="wdk-listing-card <?php if( wdk_get_option('wdk_experimental_features') &&
                     echo esc_html(apply_filters( 'wpdirectorykit/listing/field/prefix', wmvc_show_data('prefix', $field), wmvc_show_data('field_id', $field)));
 
                     if(wdk_field_option(wmvc_show_data('field_id', $field), 'is_price_format') && wdk_field_option(wmvc_show_data('field_id', $field), 'field_type') == 'NUMBER') {
-                        $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field)), wmvc_show_data('field_id', $field), FALSE));
+                        $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE)), wmvc_show_data('field_id', $field), FALSE));
                         echo esc_html(wdk_number_format_i18n($value));
                     } else {
                         // Dynamic field values are registered in the translation catalog separately.
 // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                        echo esc_html__(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field))), wmvc_show_data('field_id', $field))), 'wpdirectorykit');
+                        echo esc_html__(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE))), wmvc_show_data('field_id', $field))), 'wpdirectorykit');
                     }
                     
                     echo esc_html(apply_filters( 'wpdirectorykit/listing/field/suffix', wmvc_show_data('suffix', $field), wmvc_show_data('field_id', $field)));
@@ -261,10 +261,10 @@ class="wdk-listing-card <?php if( wdk_get_option('wdk_experimental_features') &&
                     echo esc_html(apply_filters( 'wpdirectorykit/listing/field/prefix', wmvc_show_data('prefix', $field), wmvc_show_data('field_id', $field)));
 
                     if(wdk_field_option(wmvc_show_data('field_id', $field), 'is_price_format') && wdk_field_option(wmvc_show_data('field_id', $field), 'field_type') == 'NUMBER') {
-                        $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field)), wmvc_show_data('field_id', $field), FALSE));
+                        $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE)), wmvc_show_data('field_id', $field), FALSE));
                         echo esc_html(wdk_number_format_i18n($value));
                     } else {
-                        echo esc_html(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field))), wmvc_show_data('field_id', $field))));
+                        echo esc_html(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE))), wmvc_show_data('field_id', $field))));
                     }
                     
                     echo esc_html(apply_filters( 'wpdirectorykit/listing/field/suffix', wmvc_show_data('suffix', $field), wmvc_show_data('field_id', $field)));
@@ -338,10 +338,10 @@ class="wdk-listing-card <?php if( wdk_get_option('wdk_experimental_features') &&
                                 echo esc_html(apply_filters( 'wpdirectorykit/listing/field/prefix', wmvc_show_data('prefix', $field), wmvc_show_data('field_id', $field)));
 
                                 if(wdk_field_option(wmvc_show_data('field_id', $field), 'is_price_format') && wdk_field_option(wmvc_show_data('field_id', $field), 'field_type') == 'NUMBER') {
-                                    $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field)), wmvc_show_data('field_id', $field), FALSE));
+                                    $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE)), wmvc_show_data('field_id', $field), FALSE));
                                     echo esc_html(wdk_number_format_i18n($value));
                                 } else {
-                                    echo esc_html(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field))), wmvc_show_data('field_id', $field))));
+                                    echo esc_html(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE))), wmvc_show_data('field_id', $field))));
                                 }
                                 
                                 echo esc_html(apply_filters( 'wpdirectorykit/listing/field/suffix', wmvc_show_data('suffix', $field), wmvc_show_data('field_id', $field)));
@@ -394,10 +394,10 @@ class="wdk-listing-card <?php if( wdk_get_option('wdk_experimental_features') &&
                             echo esc_html(apply_filters( 'wpdirectorykit/listing/field/prefix', wmvc_show_data('prefix', $field), wmvc_show_data('field_id', $field)));
 
                             if(wdk_field_option(wmvc_show_data('field_id', $field), 'is_price_format') && wdk_field_option(wmvc_show_data('field_id', $field), 'field_type') == 'NUMBER') {
-                                $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field)), wmvc_show_data('field_id', $field), FALSE));
+                                $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE)), wmvc_show_data('field_id', $field), FALSE));
                                 echo esc_html(wdk_number_format_i18n($value));
                             } else {
-                                echo esc_html(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field))), wmvc_show_data('field_id', $field))));
+                                echo esc_html(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE))), wmvc_show_data('field_id', $field))));
                             }
                             
                             echo esc_html(apply_filters( 'wpdirectorykit/listing/field/suffix', wmvc_show_data('suffix', $field), wmvc_show_data('field_id', $field)));
@@ -496,7 +496,7 @@ class="wdk-listing-card <?php if( wdk_get_option('wdk_experimental_features') &&
                 <?php continue; endif;?><?php if(wmvc_show_data('field_type', $field) == 'CHECKBOX'):?>
                         <span class="wdk-field-<?php echo esc_attr(wmvc_show_data('field_id', $field, ''));?>"><?php echo esc_html(esc_html(wmvc_show_data('field_label', $field, '')));?></span>
                     <?php else:?> 
-                        <?php if(!wdk_filter_decimal(wmvc_show_data('value', $field))) continue;?>
+                        <?php if(!wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE))) continue;?>
                         <span class="wdk-field-item wdk-field-<?php echo esc_attr(wmvc_show_data('field_id', $field, ''));?>">
                             <?php if(wmvc_show_data('icon_id', $field, false)):?>
                                 <img src="<?php echo esc_url(wdk_image_src($field, 'full',NULL,'icon_id'));?>" alt="<?php 
@@ -523,14 +523,14 @@ class="wdk-listing-card <?php if( wdk_get_option('wdk_experimental_features') &&
                                 echo '<span class="wdk-rc-field-prefix">'.esc_html__(apply_filters( 'wpdirectorykit/listing/field/prefix', wmvc_show_data('prefix', $field), wmvc_show_data('field_id', $field)),'wpdirectorykit').'</span>';
 
                                 if(wdk_field_option(wmvc_show_data('field_id', $field), 'is_price_format') && wdk_field_option(wmvc_show_data('field_id', $field), 'field_type') == 'NUMBER') {
-                                    $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field)), wmvc_show_data('field_id', $field), FALSE));
+                                    $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE)), wmvc_show_data('field_id', $field), FALSE));
                                     // Dynamic field values are registered in the translation catalog separately.
 // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
                                     echo '<span class="wdk-rc-field-value">'.esc_html__(wdk_number_format_i18n($value),'wpdirectorykit').'</span>';
                                 } else {
                                     // Dynamic field values are registered in the translation catalog separately.
 // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-                                    echo '<span class="wdk-rc-field-value">'.esc_html__(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field))), wmvc_show_data('field_id', $field))),'wpdirectorykit').'</span>';
+                                    echo '<span class="wdk-rc-field-value">'.esc_html__(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE))), wmvc_show_data('field_id', $field))),'wpdirectorykit').'</span>';
                                 }
                                 
                                                                     // Dynamic field values are registered in the translation catalog separately.
@@ -585,17 +585,17 @@ class="wdk-listing-card <?php if( wdk_get_option('wdk_experimental_features') &&
                             <?php echo esc_html(apply_filters( 'wpdirectorykit/listing/field/prefix', wmvc_show_data('prefix', $field), wmvc_show_data('field_id', $field)));?>
                             <?php if(function_exists('run_wdk_currency_conversion') && wdk_field_option(wmvc_show_data('field_id', $field), 'field_type') == 'NUMBER'):?>
                                 <?php  
-                                        $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', (wmvc_show_data('value', $field)), wmvc_show_data('field_id', $field), FALSE));
+                                        $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', (wmvc_show_data('value', $field, '', TRUE, TRUE)), wmvc_show_data('field_id', $field), FALSE));
                                         echo esc_html(wdk_filter_decimal(wdk_number_format_i18n($value)));
                                 ?>
                             <?php else:?>
                                 <?php if(wdk_field_option(wmvc_show_data('field_id', $field), 'is_price_format') && wdk_field_option(wmvc_show_data('field_id', $field), 'field_type') == 'NUMBER'):?>
                                     <?php  
-                                        $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', (wmvc_show_data('value', $field)), wmvc_show_data('field_id', $field), FALSE));
+                                        $value = wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', (wmvc_show_data('value', $field, '', TRUE, TRUE)), wmvc_show_data('field_id', $field), FALSE));
                                         echo esc_html(wdk_filter_decimal(wdk_number_format_i18n($value)));
                                     ?>
                                 <?php else:?>
-                                    <?php echo esc_html(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', (do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field)))), wmvc_show_data('field_id', $field))));?>
+                                    <?php echo esc_html(wp_strip_all_tags(apply_filters( 'wpdirectorykit/listing/field/value', (do_shortcode(wdk_filter_decimal(wmvc_show_data('value', $field, '', TRUE, TRUE)))), wmvc_show_data('field_id', $field))));?>
                                 <?php endif;?>
                             <?php endif;?>
                             <?php echo esc_html(apply_filters( 'wpdirectorykit/listing/field/suffix', wmvc_show_data('suffix', $field), wmvc_show_data('field_id', $field)));?>

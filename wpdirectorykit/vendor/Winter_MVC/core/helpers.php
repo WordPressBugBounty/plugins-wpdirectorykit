@@ -767,6 +767,23 @@ function wmvc_character_limiter($text, $limit)
 
 function wmvc_show_data($field_name, &$db_value = NULL, $default = '', $xss_clean = TRUE, $skip_post = FALSE)
 {
+    // Front-end / public AJAX / Elementor rendering: never prefer request data
+    // over stored settings unless explicitly opted in.
+    if(!$skip_post) {
+        $force_skip = false;
+        if(!empty($GLOBALS['wdk_force_skip_request_override'])) {
+            $force_skip = true;
+        } elseif(!is_admin()) {
+            $force_skip = empty($GLOBALS['wdk_allow_request_override']);
+        } elseif(function_exists('wp_doing_ajax') && wp_doing_ajax() && isset($_REQUEST['action']) && $_REQUEST['action'] === 'wdk_public_action') {
+            $force_skip = true;
+        }
+
+        if($force_skip) {
+            $skip_post = TRUE;
+        }
+    }
+
     if(!$skip_post && isset($_POST[$field_name]))
     {
         if($xss_clean === FALSE)

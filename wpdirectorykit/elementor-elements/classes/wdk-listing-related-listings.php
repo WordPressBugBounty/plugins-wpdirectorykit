@@ -152,13 +152,15 @@ class WdkListingRelatedListings extends WdkElementorBase {
                 return false;
             }
     
-            if(empty(wdk_field_value('listing_related_ids', $wdk_listing_id))) {
+            $related_ids = wdk_sanitize_id_list(wdk_field_value('listing_related_ids', $wdk_listing_id));
+            if(empty($related_ids)) {
                 return false;
             }
     
-            $this->WMVC->db->where( $this->WMVC->db->prefix.'wdk_listings.post_id IN(' . wdk_field_value('listing_related_ids', $wdk_listing_id) . ')', null, false);
+            $ids_sql = implode(',', $related_ids);
+            $this->WMVC->db->where( $this->WMVC->db->prefix.'wdk_listings.post_id IN(' . $ids_sql . ')', null, false);
             $this->WMVC->db->where(array('is_activated' => 1, 'is_approved'=>1));
-            $this->WMVC->db->order_by('FIELD('.$this->WMVC->db->prefix.'wdk_listings.post_id, '. wdk_field_value('listing_related_ids', $wdk_listing_id) . ')');
+            $this->WMVC->db->order_by('FIELD('.$this->WMVC->db->prefix.'wdk_listings.post_id, '. $ids_sql . ')');
     
             $this->data['results'] = $this->WMVC->listing_m->get();
         }

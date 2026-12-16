@@ -52,7 +52,7 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query['custom_cate
 }    
 
 if(isset($_GET[$field_key])) {
-    $field_value = ($_GET[$field_key]);
+    $field_value = absint(wp_unslash($_GET[$field_key]));
 }
 
 $hide_fields = '';
@@ -103,7 +103,7 @@ wdk_search_fields_toggle();
 
     ?>
 
-    <input name="<?php echo esc_attr($field_key); ?>" type="hidden" value="<?php echo esc_attr($field_value); ?>">
+    <input name="<?php echo esc_attr($field_key); ?>" type="hidden" value="<?php echo wdk_esc_attr_noshortcode($field_value); ?>">
     <?php
         $level = 0;
         foreach ($categories as $category) {

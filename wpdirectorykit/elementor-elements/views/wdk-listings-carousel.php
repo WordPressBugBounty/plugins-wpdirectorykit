@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wdk-element" id="wdk_el_<?php echo esc_html($id_element);?>">
     <div class="wdk-listings-results wdk-listings-carousel <?php echo esc_attr(wmvc_show_data('styles_thmbn_des_type',$settings, ''));?>">
         <?php if(count($results) > 0):?>
-            <?php if(!empty($results) && wmvc_show_data('layout_carousel_columns', $settings,1) < wmvc_count($results)):?>
+            <?php if(!empty($results) && wmvc_show_data('layout_carousel_columns', $settings, 1, TRUE, TRUE) < wmvc_count($results)):?>
                 <div class="wdk_results_listings_slider_box <?php echo esc_attr($settings['layout_carousel_animation_style']).'_animation';?> <?php echo esc_attr(join(' ', [$settings['styles_carousel_dots_position_style'],$settings['styles_carousel_arrows_position']]));?>">
                 <div class="wdk_results_listings_slider_body">
                 <div class="wdk_results_listings_slider_ini">
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 </div>
             <?php endforeach;?> 
 
-            <?php if(!empty($results) && wmvc_show_data('layout_carousel_columns', $settings,1) < wmvc_count($results)):?>
+            <?php if(!empty($results) && wmvc_show_data('layout_carousel_columns', $settings, 1, TRUE, TRUE) < wmvc_count($results)):?>
                 </div>
                     <div class="wdk_slider_arrows">
                         <a title="<?php echo esc_attr__('prev slider', 'wpdirectorykit');?>" href="#" class="wdk-slider-prev wdk_lr_slider_arrow">
@@ -52,20 +52,20 @@ if ( ! defined( 'ABSPATH' ) ) {
             var el = $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_results_listings_slider_ini').slick({
                 margin: 0,
                 centerPadding: '0',
-                <?php if(!empty($results) && wmvc_show_data('layout_carousel_columns', $settings,1) < wmvc_count($results)):?>
+                <?php if(!empty($results) && wmvc_show_data('layout_carousel_columns', $settings, 1, TRUE, TRUE) < wmvc_count($results)):?>
                 dots: true,
                 arrows: true,
                 <?php else:?>
                 dots: false,
                 arrows: false,
                 <?php endif;?>
-                slidesToShow: <?php echo esc_js(wmvc_show_data('layout_carousel_columns', $settings, 1));?>,
-                slidesToScroll: <?php echo esc_js(wmvc_show_data('layout_carousel_columns', $settings,1));?>,
-                <?php if(!empty(wmvc_show_data('layout_carousel_is_infinite', $settings))):?>
-                infinite: <?php echo esc_js(wmvc_show_data('layout_carousel_is_infinite', $settings, 'true'));?>,
+                slidesToShow: <?php echo wdk_js_setting_int('layout_carousel_columns', $settings, 1);?>,
+                slidesToScroll: <?php echo wdk_js_setting_int('layout_carousel_columns', $settings, 1);?>,
+                <?php if(!empty(wmvc_show_data('layout_carousel_is_infinite', $settings, '', TRUE, TRUE))):?>
+                infinite: <?php echo wdk_js_setting_bool('layout_carousel_is_infinite', $settings, 'true');?>,
                 <?php endif;?>
-                <?php if(!empty(wmvc_show_data('layout_carousel_is_autoplay', $settings))):?>
-                autoplay: <?php echo esc_js(wmvc_show_data('layout_carousel_is_autoplay', $settings, 'false'));?>,
+                <?php if(!empty(wmvc_show_data('layout_carousel_is_autoplay', $settings, '', TRUE, TRUE))):?>
+                autoplay: <?php echo wdk_js_setting_bool('layout_carousel_is_autoplay', $settings, 'false');?>,
                 <?php endif;?>
                 nextArrow: $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_slider_arrows .wdk-slider-next'),
                 prevArrow: $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_slider_arrows .wdk-slider-prev'),
@@ -77,15 +77,15 @@ if ( ! defined( 'ABSPATH' ) ) {
                     {
                         breakpoint: 991,
                         settings: {
-                            slidesToShow: <?php echo (!empty(trim(wmvc_show_data('layout_carousel_columns_tablet', $settings, '2')))) ? esc_js(wmvc_show_data('layout_carousel_columns_tablet', $settings, '2')) : 2;?>,
-                            slidesToScroll: <?php echo (!empty(trim(wmvc_show_data('layout_carousel_columns_tablet', $settings, '2')))) ? esc_js(wmvc_show_data('layout_carousel_columns_tablet', $settings, '2')) : 2;?>,
+                            slidesToShow: <?php echo (!empty(trim(wmvc_show_data('layout_carousel_columns_tablet', $settings, '2', TRUE, TRUE)))) ? wdk_js_setting_int('layout_carousel_columns_tablet', $settings, '2') : 2;?>,
+                            slidesToScroll: <?php echo (!empty(trim(wmvc_show_data('layout_carousel_columns_tablet', $settings, '2', TRUE, TRUE)))) ? wdk_js_setting_int('layout_carousel_columns_tablet', $settings, '2') : 2;?>,
                         }
                     },
                     {
                         breakpoint: 768,
                         settings: {
-                            slidesToShow: <?php echo (!empty(trim(wmvc_show_data('layout_carousel_columns_mobile', $settings, '1')))) ? esc_js(wmvc_show_data('layout_carousel_columns_mobile', $settings, '1')) : 1;?>,
-                            slidesToScroll: <?php echo (!empty(trim(wmvc_show_data('layout_carousel_columns_mobile', $settings, '1')))) ? esc_js(wmvc_show_data('layout_carousel_columns_mobile', $settings, '1')) : 1;?>,
+                            slidesToShow: <?php echo (!empty(trim(wmvc_show_data('layout_carousel_columns_mobile', $settings, '1', TRUE, TRUE)))) ? wdk_js_setting_int('layout_carousel_columns_mobile', $settings, '1') : 1;?>,
+                            slidesToScroll: <?php echo (!empty(trim(wmvc_show_data('layout_carousel_columns_mobile', $settings, '1', TRUE, TRUE)))) ? wdk_js_setting_int('layout_carousel_columns_mobile', $settings, '1') : 1;?>,
                         }
                     },
                 ]

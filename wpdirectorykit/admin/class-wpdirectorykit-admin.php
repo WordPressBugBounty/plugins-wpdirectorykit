@@ -219,11 +219,18 @@ class Wpdirectorykit_Admin
         if (isset($_POST['page'])) $page = sanitize_text_field($_POST['page']);
         if (isset($_POST['function'])) $function = sanitize_text_field($_POST['function']);
 
-        /* protect access only to ajax controller */
+        /* Authenticated admin AJAX only. */
 		if($page != 'wdk_frontendajax' && $page != 'wdk_backendajax' && $page != 'wdk_fields') {
 			exit(esc_html__('Access denied','wpdirectorykit'));
-		} 
+		}
 
+        if(!is_user_logged_in()) {
+			exit(esc_html__('Access denied','wpdirectorykit'));
+		}
+
+        if($page === 'wdk_backendajax' && !(current_user_can('manage_options') || current_user_can('wdk_listings_manage') || current_user_can('edit_posts') || current_user_can('install_plugins') || wmvc_user_in_role('administrator'))) {
+			exit(esc_html__('Access denied','wpdirectorykit'));
+		}
 
         $Winter_MVC_WDK->load_controller($page, $function, array());
     }

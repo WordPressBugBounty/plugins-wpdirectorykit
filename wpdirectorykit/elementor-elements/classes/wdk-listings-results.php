@@ -227,6 +227,7 @@ class WdkListingsResults extends WdkElementorBase {
                     $listings_ids [] = $listing['listing_post_id'];
                 }
             }
+            $listings_ids = wdk_sanitize_id_list($listings_ids);
             
             if($this->data['settings']['layout_type'] != 'carousel' && $this->data['settings']['custom_listings_enable_pagination'] == 'yes' && !empty($this->data['settings']['custom_listings_per_page'])) {
                 
@@ -257,9 +258,10 @@ class WdkListingsResults extends WdkElementorBase {
 
             /* where in */
             if(!empty($listings_ids)){
-                $this->WMVC->db->where( $this->WMVC->db->prefix.'wdk_listings.post_id IN(' . implode(',', $listings_ids) . ')', null, false);
+                $ids_sql = implode(',', $listings_ids);
+                $this->WMVC->db->where( $this->WMVC->db->prefix.'wdk_listings.post_id IN(' . $ids_sql . ')', null, false);
                 $this->WMVC->db->where(array('is_activated' => 1, 'is_approved'=>1));
-                $this->WMVC->db->order_by('FIELD('.$this->WMVC->db->prefix.'wdk_listings.post_id, '. implode(',', $listings_ids) . ')');
+                $this->WMVC->db->order_by('FIELD('.$this->WMVC->db->prefix.'wdk_listings.post_id, '. $ids_sql . ')');
 
                 if($this->data['settings']['conf_pagination_enable'] == 'yes' && !empty($this->data['settings']['per_page'])) {
 

@@ -168,11 +168,13 @@ class WdkListingsCarousel extends WdkElementorBase {
                     $listings_ids [] = $listing['listing_post_id'];
                 }
             }
+            $listings_ids = wdk_sanitize_id_list($listings_ids);
             /* where in */
             if(!empty($listings_ids)){
-                $this->WMVC->db->where( $this->WMVC->db->prefix.'wdk_listings.post_id IN(' . implode(',', $listings_ids) . ')', null, false);
+                $ids_sql = implode(',', $listings_ids);
+                $this->WMVC->db->where( $this->WMVC->db->prefix.'wdk_listings.post_id IN(' . $ids_sql . ')', null, false);
                 $this->WMVC->db->where(array('is_activated' => 1));
-                $this->WMVC->db->order_by('FIELD('.$this->WMVC->db->prefix.'wdk_listings.post_id, '. implode(',', $listings_ids) . ')');
+                $this->WMVC->db->order_by('FIELD('.$this->WMVC->db->prefix.'wdk_listings.post_id, '. $ids_sql . ')');
                 $this->data['results'] = $this->WMVC->listing_m->get();
             }
         }

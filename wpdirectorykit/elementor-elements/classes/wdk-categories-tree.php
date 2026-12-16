@@ -137,10 +137,12 @@ class WdkCategoriesTree extends WdkElementorBase {
                     $categories_ids [] = $category['category_id'];
                 }
             }
+            $categories_ids = wdk_sanitize_id_list($categories_ids);
             /* where in */
             if(!empty($categories_ids)){
                 $where = array();
-                $where[$this->WMVC->{$controller.'_m'}->_table_name.'.level_0_id IN (' . implode(',', $categories_ids) . ') OR '.$this->WMVC->{$controller.'_m'}->_table_name.'.idcategory IN (' . implode(',', $categories_ids) . ')'] = NULL;
+                $ids_sql = implode(',', $categories_ids);
+                $where[$this->WMVC->{$controller.'_m'}->_table_name.'.level_0_id IN (' . $ids_sql . ') OR '.$this->WMVC->{$controller.'_m'}->_table_name.'.idcategory IN (' . $ids_sql . ')'] = NULL;
                 $this->data['categories'] = $this->WMVC->category_m->get_pagination(NULL, NULL, $where);
             }
         } else {

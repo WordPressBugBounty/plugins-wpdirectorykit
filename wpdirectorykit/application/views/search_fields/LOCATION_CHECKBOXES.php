@@ -44,7 +44,7 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query['custom_loca
 }    
 
 if(isset($_GET[$field_key])) {
-    $field_value = ($_GET[$field_key]);
+    $field_value = is_array($_GET[$field_key]) ? wdk_sanitize_id_list(wp_unslash($_GET[$field_key])) : absint(wp_unslash($_GET[$field_key]));
 } else {
     if(function_exists('run_wdk_geo') && (get_option('wdk_geo_autodetect_by_ip_enable') && !get_option('wdk_geo_autodetect_by_google_js_enable'))) {
         $field_value  = wdk_geo_get_location_id();

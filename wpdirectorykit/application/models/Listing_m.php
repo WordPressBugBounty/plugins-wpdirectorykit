@@ -283,6 +283,11 @@ class Listing_m extends Winter_MVC_Model {
     
     public function get($id = NULL, $single = FALSE)
     {
+        // Single-row lookups require a listing id; empty id must not load an arbitrary row.
+        if($single && (empty($id) && $id !== 0 && $id !== '0')) {
+            return FALSE;
+        }
+
         $this->_primary_key = $this->db->prefix.'wdk_listings`.`post_id';
         $this->_order_by = $this->db->prefix.'wdk_listings.post_id DESC';
 

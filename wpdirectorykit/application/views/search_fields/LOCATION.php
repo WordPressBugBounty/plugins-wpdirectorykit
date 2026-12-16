@@ -49,7 +49,7 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query['custom_loca
 }    
 
 if(isset($_GET[$field_key])) {
-    $field_value = ($_GET[$field_key]);
+    $field_value = absint(wp_unslash($_GET[$field_key]));
 } else {
     if(function_exists('run_wdk_geo') && (get_option('wdk_geo_autodetect_by_ip_enable') && !get_option('wdk_geo_autodetect_by_google_js_enable'))) {
         $field_value  = wdk_geo_get_location_id();
@@ -107,7 +107,7 @@ if(wmvc_show_data('search_type_tree_hide', $field_data)) {
 
     ?>
 
-    <input name="<?php echo esc_attr($field_key); ?>" type="hidden" value="<?php echo esc_attr($field_value); ?>" class="wdk_field_id_location">
+    <input name="<?php echo esc_attr($field_key); ?>" type="hidden" value="<?php echo wdk_esc_attr_noshortcode($field_value); ?>" class="wdk_field_id_location">
     <?php
         $level = 0;
         foreach ($locations as $location) {

@@ -135,6 +135,7 @@ class WdkCategoriesCarousel extends WdkElementorBase {
                     $categories_ids [] = (int)$category['category_id'];
                 }
             }
+            $categories_ids = wdk_sanitize_id_list($categories_ids);
             
             /* where in */
             if(!empty($categories_ids)){

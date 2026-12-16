@@ -27,7 +27,7 @@ if(isset($predefinedfields_query) && !empty($predefinedfields_query[$field_key])
 }
 
 if(isset($_GET[$field_key])) {
-    $field_value = sanitize_text_field(wp_unslash($_GET[$field_key]));
+    $field_value = wdk_sanitize_request_numeric($_GET[$field_key]);
 }
 
 $suffix = '';
@@ -66,7 +66,9 @@ if(wmvc_show_data('value_max', $field_data, false)) {
     $Winter_MVC_WDK->model('listing_m');
     
     $Winter_MVC_WDK->db->order_by('field_'.$field_id.'_'.esc_html(wdk_field_option($field_id, 'field_type', '')).' DESC');
-    $listing = $Winter_MVC_WDK->listing_m->get(NULL, TRUE);
+    $Winter_MVC_WDK->db->limit(1);
+    $listings = $Winter_MVC_WDK->listing_m->get();
+    $listing = !empty($listings) ? current($listings) : FALSE;
     
     if($listing) {
         $max_value = wdk_field_value($field_id, $listing);
@@ -86,13 +88,13 @@ if(wmvc_show_data('value_max', $field_data, false)) {
                 data-sufix="<?php echo esc_attr($suffix);?>"
                 data-prefix="<?php echo esc_attr($prefix);?>"
                 data-infinity="false"
-                data-predifinedMin="<?php echo (isset($_GET[$field_key.'_min'])) ? esc_attr($_GET[$field_key.'_min']) : ''; ?>"
-                data-predifinedMax="<?php echo (isset($_GET[$field_key.'_max'])) ? esc_attr($_GET[$field_key.'_max']) : ''; ?>"
+                data-predifinedMin="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_min']) ? wdk_sanitize_request_numeric($_GET[$field_key.'_min']) : ''); ?>"
+                data-predifinedMax="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_max']) ? wdk_sanitize_request_numeric($_GET[$field_key.'_max']) : ''); ?>"
             >
             </div>
             <input type="text" class="wdk-slider-range-input" name="skip_field_<?php echo esc_attr($field_key); ?>" value="" />
-            <input id="<?php echo esc_attr($field_attr_id.'_min'); ?>" name="<?php echo esc_attr($field_key.'_min'); ?>" type="text" class="value-min wdk-hidden" value="<?php echo (isset($_GET[$field_key.'_min'])) ? esc_attr($_GET[$field_key.'_min']) : ''; ?>" />
-            <input id="<?php echo esc_attr($field_attr_id.'_max'); ?>" name="<?php echo esc_attr($field_key.'_max'); ?>" type="text" class="value-max wdk-hidden" value="<?php echo (isset($_GET[$field_key.'_max'])) ? esc_attr($_GET[$field_key.'_max']) : ''; ?>" />
+            <input id="<?php echo esc_attr($field_attr_id.'_min'); ?>" name="<?php echo esc_attr($field_key.'_min'); ?>" type="text" class="value-min wdk-hidden" value="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_min']) ? wdk_sanitize_request_numeric($_GET[$field_key.'_min']) : ''); ?>" />
+            <input id="<?php echo esc_attr($field_attr_id.'_max'); ?>" name="<?php echo esc_attr($field_key.'_max'); ?>" type="text" class="value-max wdk-hidden" value="<?php echo wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_max']) ? wdk_sanitize_request_numeric($_GET[$field_key.'_max']) : ''); ?>" />
         </div>
     </div>
 </div>
