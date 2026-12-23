@@ -70,19 +70,16 @@ wdk_search_fields_toggle();
             <div class="wdk-row min_max_row">
                 <div class="wdk-col wdk-col-6">
                     <?php 
-                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                    echo wmvc_select_option($field_key.'_min' , (array(''=> __('Min', 'wpdirectorykit').' '.$placeholder) + $values), wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_min']) ? wp_unslash($_GET[$field_key.'_min']) : ''), 'class="wdk-control"'); ?>
+                    echo wmvc_kses_select(wmvc_select_option($field_key.'_min' , (array(''=> __('Min', 'wpdirectorykit').' '.$placeholder) + $values), wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_min']) ? wp_unslash($_GET[$field_key.'_min']) : ''), 'class="wdk-control"')); ?>
                 </div>
                 <div class="wdk-col wdk-col-6">
                     <?php 
-                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                    echo wmvc_select_option($field_key.'_max',  (array(''=> __('Max', 'wpdirectorykit').' '.$placeholder) + $values), wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_max']) ? wp_unslash($_GET[$field_key.'_max']) : ''), 'class="wdk-control"'); ?>
+                    echo wmvc_kses_select(wmvc_select_option($field_key.'_max',  (array(''=> __('Max', 'wpdirectorykit').' '.$placeholder) + $values), wdk_esc_attr_noshortcode(isset($_GET[$field_key.'_max']) ? wp_unslash($_GET[$field_key.'_max']) : ''), 'class="wdk-control"')); ?>
                 </div>
             </div>
         <?php else:?>
             <?php 
-                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                echo wmvc_select_option($field_key , (array(''=> $placeholder) + $values), $field_value, 'class="wdk-control"'); ?>
+                echo wmvc_kses_select(wmvc_select_option($field_key , (array(''=> $placeholder) + $values), $field_value, 'class="wdk-control"')); ?>
         <?php endif;?>
     </div>
 </div>

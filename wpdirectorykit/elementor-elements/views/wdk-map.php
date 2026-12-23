@@ -8,12 +8,14 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
+
+$id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
 ?>
 
-<div class="wdk-element" id="wdk_el_<?php echo esc_html($id_element);?>">
-    <div class="wdk-map" class="wdk_map_results">
-        <div id="wdk_map_results_<?php echo esc_html($id_element);?>" data-auto-search="enable" style="height:<?php echo esc_attr($settings['conf_custom_map_height']['size']);?>px" 
-            data-el_id="<?php echo esc_attr($this->get_id());?>" 
+<div class="wdk-element" id="wdk_el_<?php echo esc_attr($id_element);?>">
+    <div class="wdk-map wdk_map_results">
+        <div id="wdk_map_results_<?php echo esc_attr($id_element);?>" data-auto-search="enable" style="height:<?php echo esc_attr($settings['conf_custom_map_height']['size']);?>px" 
+            data-el_id="<?php echo esc_attr($id_element);?>" 
             data-el_type="<?php echo esc_attr($this->get_name());?>" 
             <?php
                 $post_id = get_the_ID();
@@ -75,9 +77,22 @@ if (!$is_edit_mode)
         'className' : 'popupCustom'
     };
     jQuery(document).ready(function($) {
+        if(typeof L === 'undefined') {
+            return;
+        }
+
+        var wdkMapContainer = document.getElementById('wdk_map_results_<?php echo esc_js($id_element);?>');
+        if(!wdkMapContainer) {
+            return;
+        }
+        if(wdkMapContainer._leaflet_id) {
+            wdkMapContainer._leaflet_id = null;
+            wdkMapContainer.innerHTML = '';
+        }
+
         if(wdk_clusters=='')
             wdk_clusters = L.markerClusterGroup({spiderfyOnMaxZoom: true, showCoverageOnHover: false, zoomToBoundsOnClick: true});
-            wdk_map = L.map('wdk_map_results_<?php echo esc_html($id_element);?>', {
+            wdk_map = L.map(wdkMapContainer, {
                 center: ["<?php echo esc_js($lat);?>","<?php echo esc_js($lng);?>"],
                 zoom: "<?php echo esc_js($zoom_index);?>",
                 scrollWheelZoom: <?php echo (wmvc_show_data('enable_scrollWheelZoom', $settings, '') == 'yes') ? 'true' : 'false'; ?>,
@@ -112,23 +127,27 @@ if (!$is_edit_mode)
         }).addTo(wdk_map);
 
         <?php if(!isset($settings['disable_rectangle']) || $settings['disable_rectangle'] != 'yes'):?>
-            let drawMap = wdk_map_draw(wdk_map, null, <?php if(isset($settings['enable_rectangle_auto_search']) && $settings['enable_rectangle_auto_search'] != 'yes'):?>false<?php else:?>true<?php endif;?>);
+            if(typeof wdk_map_draw === 'function') {
+                let drawMap = wdk_map_draw(wdk_map, null, <?php if(isset($settings['enable_rectangle_auto_search']) && $settings['enable_rectangle_auto_search'] != 'yes'):?>false<?php else:?>true<?php endif;?>);
 
-            // define rectangle geographical bounds
-            <?php if(!empty($rectangle_ne) && !empty($rectangle_sw)) :?>
-                <?php
-                    $ne_parts = array_map('floatval', explode(',', $rectangle_ne));
-                    $sw_parts = array_map('floatval', explode(',', $rectangle_sw));
-                ?>
-                    var bounds = [<?php echo wp_json_encode($ne_parts); ?>, <?php echo wp_json_encode($sw_parts); ?>];
-                    drawMap.drawOuther(bounds);
-            <?php endif;?>
+                // define rectangle geographical bounds
+                <?php if(!empty($rectangle_ne) && !empty($rectangle_sw)) :?>
+                    <?php
+                        $ne_parts = array_map('floatval', explode(',', $rectangle_ne));
+                        $sw_parts = array_map('floatval', explode(',', $rectangle_sw));
+                    ?>
+                        var bounds = [<?php echo wp_json_encode($ne_parts); ?>, <?php echo wp_json_encode($sw_parts); ?>];
+                        drawMap.drawOuther(bounds);
+                <?php endif;?>
+            }
         <?php endif;?>
 
-        <?php if(!empty($settings['conf_custom_map_style']) && $settings['conf_custom_map_style'] =='custom' && !empty($settings['conf_custom_map_style_self'])):?>
+        <?php
+            $resolved_map_style = wdk_resolve_osm_tile_style(isset($settings['conf_custom_map_style']) ? $settings['conf_custom_map_style'] : '');
+        ?>
+        <?php if($resolved_map_style === 'custom' && !empty($settings['conf_custom_map_style_self'])):?>
             var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style_self']);?>').addTo(wdk_map);
-        <?php elseif(!empty($settings['conf_custom_map_style']) && $settings['conf_custom_map_style'] !='custom'):?>
-            <?php if($settings['conf_custom_map_style']=='google_map'):?>
+        <?php elseif($resolved_map_style === 'google_map'):?>
                 <?php
                     wp_enqueue_script('google-map-api', 'https://maps.googleapis.com/maps/api/js?key='.esc_attr(wmvc_show_data('google_map_key', $settings, '', TRUE, TRUE)));
                 ?>
@@ -222,45 +241,15 @@ if (!$is_edit_mode)
 						Transit: transitMutant,
 					}
 				).addTo(wdk_map);  
-
-            <?php elseif(in_array($settings['conf_custom_map_style'], array(
-                            'https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}{r}.png',
-                            'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-                            'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-                            'https://cartodb-basemaps-{s}.global.ssl.fastly.net/dark_all/{z}/{x}/{y}{r}.png',
-                        ))):?>
-
-                <?php
-                // If no Carto key is provided, show default tile styling (fallback to OSM)
-                if (!$is_edit_mode && empty($settings['carto_map_key'])): ?>
-                    var positron = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    }).addTo(wdk_map);
-                <?php else: ?>
-                    var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?>?key=<?php echo esc_js($settings['carto_map_key']);?>').addTo(wdk_map);
-                <?php endif; ?>
-        
-            <?php elseif(in_array($settings['conf_custom_map_style'], array(
-                            'https://{s}.tile.thunderforest.com/mobile-atlas/{z}/{x}/{y}.png',
-                            'https://{s}.tile.thunderforest.com/cycle/{z}/{x}/{y}.png',
-                            'https://{s}.tile.thunderforest.com/transport-dark/{z}/{x}/{y}.png',
-                            'https://{s}.tile.thunderforest.com/landscape/{z}/{x}/{y}.png',
-                            'https://{s}.tile.thunderforest.com/outdoors/{z}/{x}/{y}.png',
-                            'https://{s}.tile.thunderforest.com/pioneer/{z}/{x}/{y}.png',
-                            'https://{s}.tile.thunderforest.com/neighbourhood/{z}/{x}/{y}.png',
-                        ))):?>
-                var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('thunderforest_map_key', $settings, false, TRUE, TRUE)) ? '?apikey='.esc_js(wmvc_show_data('thunderforest_map_key', $settings, '', TRUE, TRUE)) : '';?>').addTo(wdk_map);
-            <?php elseif(in_array($settings['conf_custom_map_style'], array(
-                            'https://{s}.tile.jawg.io/jawg-terrain/{z}/{x}/{y}{r}.png',
-                            'https://{s}.tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png',
-                            'https://{s}.tile.jawg.io/jawg-dark/{z}/{x}/{y}{r}.png',
-                            'https://{s}.tile.jawg.io/jawg-light/{z}/{x}/{y}{r}.png',
-                        ))):?>
-                var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?><?php echo (wmvc_show_data('jawg_map_key', $settings, false, TRUE, TRUE)) ? '?access-token='.esc_js(wmvc_show_data('jawg_map_key', $settings, '', TRUE, TRUE)) : '';?>').addTo(wdk_map);
-            <?php else:?>
-                var positron = L.tileLayer('<?php echo esc_js($settings['conf_custom_map_style']);?>').addTo(wdk_map);
-            <?php endif;?>
+        <?php elseif(!empty($resolved_map_style)):?>
+            var positron = L.tileLayer('<?php echo esc_js($resolved_map_style);?>').addTo(wdk_map);
         <?php endif;?>
+
+        setTimeout(function() {
+            if(wdk_map && typeof wdk_map.invalidateSize === 'function') {
+                wdk_map.invalidateSize(true);
+            }
+        }, 250);
 
         var auto_marker_size = false;
         <?php foreach($results as $key=>$listing): ?>

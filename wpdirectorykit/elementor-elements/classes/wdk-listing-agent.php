@@ -141,7 +141,7 @@ class WdkListinAgent extends WdkElementorBase {
         parent::render();
         global $wdk_listing_id, $Winter_MVC_wdk_membership;
 
-        $this->data['id_element'] = $this->get_id();
+        $this->data['id_element'] = wdk_sanitize_elementor_id($this->get_id());
         $this->data['settings'] = $this->get_settings();
 
         $this->WMVC->model('listing_m');

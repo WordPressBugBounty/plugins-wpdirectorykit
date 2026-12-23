@@ -280,8 +280,7 @@ if (! defined('ABSPATH')) {
                                                         <div data-level="<?php echo esc_attr($level); ?>" data-field="<?php echo esc_attr($field_key); ?>" class="wdk_multi_treefield_dropdown wdk_treefield_dropdown">
                                                             <div class="wdk-field-group">
                                                                 <?php 
-                                                                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                                                                echo wmvc_select_option('category_' . $level, $values_list, $category, 'class="wdk-control"'); ?>
+                                                                echo wmvc_kses_select(wmvc_select_option('category_' . $level, $values_list, $category, 'class="wdk-control"')); ?>
                                                             </div>
                                                         </div>
 
@@ -310,8 +309,7 @@ if (! defined('ABSPATH')) {
                                                             <div data-level="<?php echo esc_attr($level); ?>" data-field="<?php echo esc_attr($field_key); ?>" class="wdk_multi_treefield_dropdown wdk_treefield_dropdown">
                                                                 <div class="wdk-field-group">
                                                                     <?php 
-                                                                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                                                                    echo wmvc_select_option('category_' . $level, $values_list, NULL, 'class="wdk-control"'); ?>
+                                                                    echo wmvc_kses_select(wmvc_select_option('category_' . $level, $values_list, NULL, 'class="wdk-control"')); ?>
                                                                 </div>
                                                             </div>
 
@@ -416,8 +414,7 @@ if (! defined('ABSPATH')) {
                                                         <div data-level="<?php echo esc_attr($level); ?>" data-field="<?php echo esc_attr($field_key); ?>" class="wdk_multi_treefield_dropdown wdk_treefield_dropdown">
                                                             <div class="wdk-field-group">
                                                                 <?php 
-                                                                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                                                                echo wmvc_select_option('location_' . $level, $values_list, $location, 'class="wdk-control"'); ?>
+                                                                echo wmvc_kses_select(wmvc_select_option('location_' . $level, $values_list, $location, 'class="wdk-control"')); ?>
                                                             </div>
                                                         </div>
 
@@ -453,8 +450,7 @@ if (! defined('ABSPATH')) {
                                                             <div data-level="<?php echo esc_attr($level); ?>" data-field="<?php echo esc_attr($field_key); ?>" class="wdk_multi_treefield_dropdown wdk_treefield_dropdown">
                                                                 <div class="wdk-field-group">
                                                                     <?php 
-                                                                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                                                                    echo wmvc_select_option('location_' . $level, $values_list, NULL, 'class="wdk-control"'); ?>
+                                                                    echo wmvc_kses_select(wmvc_select_option('location_' . $level, $values_list, NULL, 'class="wdk-control"')); ?>
                                                                 </div>
                                                             </div>
 
@@ -544,8 +540,7 @@ if (! defined('ABSPATH')) {
                                             <th scope="row"><label for="subscription_id"><?php echo esc_html__('Membership Subscription', 'wpdirectorykit'); ?></label></th>
                                             <td>
                                                 <?php
-                                                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                                                echo wmvc_select_option('subscription_id', $subscriptions, wmvc_show_data('subscription_id', $db_data, ''), "id='subscription_id' class='regular-text'", __('Not Selected', 'wpdirectorykit'));
+                                                echo wmvc_kses_select(wmvc_select_option('subscription_id', $subscriptions, wmvc_show_data('subscription_id', $db_data, ''), "id='subscription_id' class='regular-text'", __('Not Selected', 'wpdirectorykit')));
                                                 ?>
                                             </td>
                                         </tr>
@@ -556,8 +551,7 @@ if (! defined('ABSPATH')) {
                                             <th scope="row"><label for="packages"><?php echo esc_html__('Package', 'wpdirectorykit'); ?></label></th>
                                             <td>
                                                 <?php
-                                                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                                                echo wmvc_select_option('package_id', $packages, wmvc_show_data('package_id', $db_data, ''), "id='packages'", __('Not Selected', 'wpdirectorykit'));
+                                                echo wmvc_kses_select(wmvc_select_option('package_id', $packages, wmvc_show_data('package_id', $db_data, ''), "id='packages'", __('Not Selected', 'wpdirectorykit')));
                                                 ?>
                                             </td>
                                         </tr>

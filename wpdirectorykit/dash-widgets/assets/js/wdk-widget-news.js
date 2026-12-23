@@ -10,7 +10,7 @@ const wdk_dash_widget_news = ($plugin_api = false) => {
   var ajax_param = {
     "page": 'wdk_backendajax',
     "function": 'plugin_news',
-    "action": 'wdk_public_action',
+    "action": 'wdk_admin_action',
   };
 
   if($plugin_api) {

@@ -95,7 +95,7 @@ jQuery( document ).ready(function($) {
             var ajax_param = { 
                                 "page": 'wdk_backendajax',
                                 "function": 'plugin_upgrader',
-                                "action": 'wdk_public_action',
+                                "action": 'wdk_admin_action',
                                 "slug": slug,
                                 "source": source,
                                 "_wpnonce": '<?php echo esc_js(wp_create_nonce( 'wdk-plugin_upgrader'));?>',

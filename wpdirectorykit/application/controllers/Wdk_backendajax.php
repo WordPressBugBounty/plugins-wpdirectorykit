@@ -1014,6 +1014,43 @@ class Wdk_backendajax extends Winter_MVC_Controller
     }
 
     
+	public function map_infowindow_dash() {
+		$this->load->load_helper('listing');
+		$this->load->model('listing_m');
+		$this->load->model('listingfield_m');
+		
+		$data = array();
+        $data['message'] = '';
+		$listing_post_id = NULL;
+		if(isset($_POST['listing_post_id']))
+        	$listing_post_id = sanitize_text_field($_POST['listing_post_id']);
+
+		$listing = $this->load->listing_m->get($listing_post_id, TRUE);
+
+			
+		if (!$listing || $listing->post_status != 'publish' || !empty($listing->post_password)) {
+			return false;
+		}
+
+		/* protect check */
+		if (
+			!wdk_field_value('is_activated', $listing, false) || !wdk_field_value('is_approved', $listing,false)
+		) {
+			$data['popup_content'] = __( 'Listing is not public', 'wpdirectorykit' );
+			$this->output($data);
+		}
+
+		if(!empty($listing)) {
+			$data['popup_content'] = wdk_listing_card($listing, [], false, '<div class="infobox map-box">%1$s<div>', 'result_item_card_dash_edit');
+		} else {
+			$data['popup_content'] = __( 'Listing is missing', 'wpdirectorykit' );
+		}
+
+        $data['success'] = true;
+
+        $this->output($data);
+	}
+	  
 
     private function output($data, $print = TRUE)
     {

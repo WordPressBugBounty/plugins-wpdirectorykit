@@ -139,7 +139,7 @@ jQuery(document).ready(function($) {
         var ajax_param = {
             "page": 'wdk_backendajax',
             "function": 'generated_listings_images_path',
-            "action": 'wdk_public_action',
+            "action": 'wdk_admin_action',
             "_wpnonce": '<?php echo esc_js(wp_create_nonce( 'wdk-generated_listings_images_path'));?>',
         };
         $.post("<?php echo esc_url(admin_url( 'admin-ajax.php' ));?>", ajax_param, 
@@ -179,7 +179,7 @@ jQuery(document).ready(function($) {
         var ajax_param = {
             "page": 'wdk_backendajax',
             "function": 'optimization_listingfields_table',
-            "action": 'wdk_public_action',
+            "action": 'wdk_admin_action',
             "_wpnonce": '<?php echo esc_js(wp_create_nonce( 'wdk-optimization_listingfields_table'));?>',
         };
         $.post("<?php echo esc_url(admin_url( 'admin-ajax.php' ));?>", ajax_param, 
@@ -219,7 +219,7 @@ jQuery(document).ready(function($) {
         var ajax_param = {
             "page": 'wdk_backendajax',
             "function": self.data('function'),
-            "action": 'wdk_public_action',
+            "action": 'wdk_admin_action',
             "_wpnonce": '<?php echo esc_js(wp_create_nonce( 'wdk-backendajax'));?>',
             "arg": self.data('arg') ?? '',
         };
@@ -272,7 +272,7 @@ jQuery(document).ready(function($) {
                         var ajax_param = {
                             "page": 'wdk_backendajax',
                             "function": self.data('function'),
-                            "action": 'wdk_public_action',
+                            "action": 'wdk_admin_action',
                             "_wpnonce": '<?php echo esc_js(wp_create_nonce( 'wdk-backendajax'));?>',
                             "arg": self.data('arg') ?? '',
                         };

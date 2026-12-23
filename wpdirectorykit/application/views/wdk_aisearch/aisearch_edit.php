@@ -99,7 +99,7 @@ $(document).on(
         var ajax_param = {
             "page": 'wdk_backendajax',
             "function": 'wdk_save_ai_search_fields',
-            "action": 'wdk_public_action',
+            "action": 'wdk_admin_action',
             "_wpnonce": '<?php echo esc_js(wp_create_nonce('wdk-backendajax')); ?>',
             "fields": selectedFields,
         };

@@ -193,6 +193,9 @@ class WdkElementorBase extends Widget_Base {
 
             if($file)
             {
+                if(is_array($element) && isset($element['id_element'])) {
+                    $element['id_element'] = wdk_sanitize_elementor_id($element['id_element']);
+                }
                 extract($element);
                 if($print) {
                     include $file;
@@ -830,8 +833,8 @@ class WdkElementorBase extends Widget_Base {
                 
 		// Add a css comment
 		$custom_css_file = '/* Start custom CSS for page-settings */' . 
-                                        str_replace( 'selector', '#wdk_el_' . $this->get_id_int(), $custom_css ).
-                                        str_replace( 'selector', '.elementor-element.elementor-element-' . $this->get_id(), $custom_css ).
+                                        str_replace( 'selector', '#wdk_el_' . absint($this->get_id_int()), $custom_css ).
+                                        str_replace( 'selector', '.elementor-element.elementor-element-' . wdk_sanitize_elementor_id($this->get_id()), $custom_css ).
                                 '/* End custom CSS */';
 
                 

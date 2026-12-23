@@ -110,7 +110,7 @@ if (! defined('ABSPATH')) {
                                         var ajax_param = {
                                             "page": 'wdk_backendajax',
                                             "function": self.data('function'),
-                                            "action": 'wdk_public_action',
+                                            "action": 'wdk_admin_action',
                                             "_wpnonce": '<?php echo esc_js(wp_create_nonce('wdk-backendajax')); ?>',
                                             "arg": self.data('arg') ?? '',
                                         };
@@ -658,7 +658,7 @@ wp_enqueue_script('wdk-notify');
             var ajax_param = {
                 "page": 'wdk_backendajax',
                 "function": 'loading_sublistings',
-                "action": 'wdk_public_action',
+                "action": 'wdk_admin_action',
                 "listing_id": listing_id,
                 "_wpnonce": '<?php echo esc_js(wp_create_nonce('wdk-backendajax')); ?>',
             };
@@ -737,7 +737,7 @@ wp_enqueue_script('wdk-notify');
                 var ajax_param = {
                     "page": 'wdk_backendajax',
                     "function": 'remove_listing',
-                    "action": 'wdk_public_action',
+                    "action": 'wdk_admin_action',
                     "listing_id": listing_id,
                     "_wpnonce": '<?php echo esc_js(wp_create_nonce('wdk-backendajax')); ?>',
                 };

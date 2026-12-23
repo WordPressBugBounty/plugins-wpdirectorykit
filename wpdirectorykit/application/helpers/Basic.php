@@ -2185,6 +2185,71 @@ if ( ! function_exists('wdk_js_setting_json'))
 	}
 }
 
+if ( ! function_exists('wdk_sanitize_elementor_id'))
+{
+	/**
+	 * Restrict Elementor element IDs to identifier-safe characters for HTML/JS use.
+	 *
+	 * @param mixed $id Raw Elementor element id.
+	 * @return string
+	 */
+	function wdk_sanitize_elementor_id($id = '')
+	{
+		$id = preg_replace('/[^a-zA-Z0-9_]/', '', (string) $id);
+		if($id === '' || $id === null) {
+			$id = 'wdk_' . substr(md5(uniqid((string) mt_rand(), true)), 0, 12);
+		}
+		return $id;
+	}
+}
+
+if ( ! function_exists('wdk_osm_free_tile_styles'))
+{
+	/**
+	 * Free/keyless OpenStreetMap-compatible tile styles available in WDK maps.
+	 *
+	 * @return array Map of tile URL => label.
+	 */
+	function wdk_osm_free_tile_styles()
+	{
+		return array(
+			'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png' => esc_html__('Osmde', 'wpdirectorykit'),
+			'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png' => esc_html__('Osmde Fr', 'wpdirectorykit'),
+			'https://tile.openstreetmap.de/{z}/{x}/{y}.png' => esc_html__('Osmde De', 'wpdirectorykit'),
+			'https://tile.openstreetmap.org/{z}/{x}/{y}.png' => esc_html__('Mapnik', 'wpdirectorykit'),
+			'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png' => esc_html__('OpenTopoMap', 'wpdirectorykit'),
+			'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' => esc_html__('WorldImagery', 'wpdirectorykit'),
+			'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png' => esc_html__('CyclOSM', 'wpdirectorykit'),
+			'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}' => esc_html__('World Top oMap', 'wpdirectorykit'),
+		);
+	}
+}
+
+if ( ! function_exists('wdk_resolve_osm_tile_style'))
+{
+	/**
+	 * Resolve a saved map style to a free tile URL, or empty for the default OSM layer.
+	 * Previously saved provider-keyed styles (Carto/Thunderforest/Jawg) fall back safely.
+	 *
+	 * @param mixed $style Saved style value.
+	 * @return string Empty string (default OSM), 'custom', 'google_map', or a free tile URL.
+	 */
+	function wdk_resolve_osm_tile_style($style = '')
+	{
+		$style = is_string($style) ? trim($style) : '';
+		if($style === '' || $style === 'custom' || $style === 'google_map') {
+			return $style;
+		}
+
+		$free = array_keys(wdk_osm_free_tile_styles());
+		if(in_array($style, $free, true)) {
+			return $style;
+		}
+
+		return '';
+	}
+}
+
 if ( ! function_exists('wdk_sanitize_gps_pair'))
 {
 	/**

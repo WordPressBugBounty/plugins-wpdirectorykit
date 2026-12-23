@@ -124,7 +124,7 @@ class WdkButtonAddlisting extends WdkElementorBase {
     protected function render() {
         parent::render();
 
-        $this->data['id_element'] = $this->get_id();
+        $this->data['id_element'] = wdk_sanitize_elementor_id($this->get_id());
         $this->data['settings'] = $this->get_settings();
 
         $this->data['settings']['link_url'] = get_admin_url() . "admin.php?page=wdk_listing";

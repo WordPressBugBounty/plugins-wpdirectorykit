@@ -33,8 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 <th scope="row"><label for="related_svg_map"><?php echo esc_html__('Related SVG Map','wpdirectorykit'); ?></label></th>
                                 <td>
                                     <?php  
-                                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                                        echo wmvc_select_option('related_svg_map', $maps_list, '', NULL, __('Not Selected','wpdirectorykit'), '0'); 
+                                        echo wmvc_kses_select(wmvc_select_option('related_svg_map', $maps_list, '', NULL, __('Not Selected','wpdirectorykit'), '0')); 
                                     ?>
                                 </td>
                             </tr>
@@ -42,8 +41,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 <th scope="row"><label for="related_svg_map_location"><?php echo esc_html__('Related SVG Map Location','wpdirectorykit'); ?></label></th>
                                 <td>
                                     <?php  
-                                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                                        echo wmvc_select_option('related_svg_map_location', $parents, wmvc_show_data('idlocation', $location, ''), NULL, __('Root','wpdirectorykit'), '0'); 
+                                        echo wmvc_kses_select(wmvc_select_option('related_svg_map_location', $parents, wmvc_show_data('idlocation', $location, ''), NULL, __('Root','wpdirectorykit'), '0')); 
                                     ?>
                                 </td>
                             </tr>

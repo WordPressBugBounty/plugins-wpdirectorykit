@@ -12,8 +12,8 @@ const wdk_dash_widget_generate_marker_ajax_popup = (ajax_url, listing_post_id, l
     );
 
     var data = {
-        "action": 'wdk_public_action',
-        "page": 'wdk_frontendajax',
+        "action": 'wdk_admin_action',
+        "page": 'wdk_backendajax',
         "function": 'map_infowindow_dash',
         "listing_post_id": listing_post_id
       };

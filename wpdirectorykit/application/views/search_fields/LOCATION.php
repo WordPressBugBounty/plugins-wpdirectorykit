@@ -131,8 +131,7 @@ if(wmvc_show_data('search_type_tree_hide', $field_data)) {
                 <label class="wdk-field-label"><?php echo esc_html(wmvc_show_data('field_label', $field_data)); ?></label>
                 <div class="wdk-field-group">
                     <?php 
-                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                    echo wmvc_select_option('location_'.$level, $values_list, $location, 'class="wdk-control"');?>
+                    echo wmvc_kses_select(wmvc_select_option('location_'.$level, $values_list, $location, 'class="wdk-control"'));?>
                 </div>
             </div>
 
@@ -155,8 +154,7 @@ if(wmvc_show_data('search_type_tree_hide', $field_data)) {
                     <label class="wdk-field-label"><?php echo esc_html(wmvc_show_data('field_label', $field_data)); ?></label>
                     <div class="wdk-field-group">
                         <?php 
-                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.NonSingularStringLiteralText
-                        echo wmvc_select_option('location_'.$level, $values_list, NULL, 'class="wdk-control"');?>
+                        echo wmvc_kses_select(wmvc_select_option('location_'.$level, $values_list, NULL, 'class="wdk-control"'));?>
                     </div>
                 </div>
     

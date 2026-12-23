@@ -845,7 +845,9 @@ function wmvc_show_data($field_name, &$db_value = NULL, $default = '', $xss_clea
 */
 function wmvc_select_option($field_name, $options = array(), $selected = NULL, $extra=NULL, $empty_text = NULL, $empty_val = '')
 {
-    $output = '<select name="'.$field_name.'" '.$extra.' >';
+    // $extra is caller-provided attribute markup (e.g. class/id); leave intact.
+    $extra_attr = ( $extra !== NULL && $extra !== '' ) ? ' ' . $extra : '';
+    $output = '<select name="'.esc_attr($field_name).'"'.$extra_attr.' >';
 
     if(!is_null($empty_text))
         $output.= '<option value="'.esc_attr($empty_val).'">'.esc_html($empty_text).'</option>';
@@ -853,12 +855,51 @@ function wmvc_select_option($field_name, $options = array(), $selected = NULL, $
     if(is_array($options) && count($options) > 0)
     foreach($options as $key=>$val)
     {
-        $output.= '<option value="'.$key.'" '.($selected==$key&&$selected != ''?'selected':'').'>'.$val.'</option>';
+        // Preserve intentional &nbsp; indentation used by category/location trees.
+        $label = str_replace('&nbsp;', "\xC2\xA0", (string) $val);
+        $output.= '<option value="'.esc_attr((string) $key).'" '.($selected==$key&&$selected != ''?'selected':'').'>'.esc_html($label).'</option>';
     }
 
     $output.= '</select>';
 
     return $output;
+}
+
+/**
+ * Allowlist for select markup returned by wmvc_select_option().
+ *
+ * @param string $html Select HTML.
+ * @return string
+ */
+function wmvc_kses_select($html)
+{
+    return wp_kses(
+        $html,
+        array(
+            'select' => array(
+                'name' => true,
+                'id' => true,
+                'class' => true,
+                'style' => true,
+                'multiple' => true,
+                'size' => true,
+                'autocomplete' => true,
+                'tabindex' => true,
+                'disabled' => true,
+                'required' => true,
+            ),
+            'option' => array(
+                'value' => true,
+                'selected' => true,
+                'disabled' => true,
+                'label' => true,
+            ),
+            'optgroup' => array(
+                'label' => true,
+                'disabled' => true,
+            ),
+        )
+    );
 }
 
 function wmvc_upload_media($field_name, $image_id)
@@ -1146,14 +1187,20 @@ function wmvc_xss_clean($data)
     if($data === NULL)
         return '';
 
-    // Fix &entity\n;
+    // Normalize entities without html_entity_decode(), which would turn
+    // &#60; / &#62; back into live < / > and re-enable XSS payloads.
     $data = str_replace(array('&amp;','&lt;','&gt;'), array('&amp;amp;','&amp;lt;','&amp;gt;'), $data);
     $data = preg_replace('/(&#*\w+)[\x00-\x20]+;/u', '$1;', $data);
     $data = preg_replace('/(&#x*[0-9A-F]+);*/iu', '$1;', $data);
-    $data = html_entity_decode($data, ENT_COMPAT, 'UTF-8');
 
-    // Remove any attribute starting with "on" or xmlns
-    $data = preg_replace('#(<[^>]+?[\x00-\x20"\'])(?:on|xmlns)[^>]*+>#iu', '$1>', $data);
+    // Neutralize entity-encoded angle brackets so they cannot become live tags in HTML sinks.
+    $data = preg_replace('/&#0*60;?/i', '&lt;', $data);
+    $data = preg_replace('/&#x0*3c;?/i', '&lt;', $data);
+    $data = preg_replace('/&#0*62;?/i', '&gt;', $data);
+    $data = preg_replace('/&#x0*3e;?/i', '&gt;', $data);
+
+    // Remove any attribute starting with "on" or xmlns (allow / and = separators, e.g. <svg/onload=...>).
+    $data = preg_replace('#(<[^>]+?[\x00-\x20"\'/=])(?:on|xmlns)[^>]*+>#iu', '$1>', $data);
 
     // Remove javascript: and vbscript: protocols
     $data = preg_replace('#([a-z]*)[\x00-\x20]*=[\x00-\x20]*([`\'"]*)[\x00-\x20]*j[\x00-\x20]*a[\x00-\x20]*v[\x00-\x20]*a[\x00-\x20]*s[\x00-\x20]*c[\x00-\x20]*r[\x00-\x20]*i[\x00-\x20]*p[\x00-\x20]*t[\x00-\x20]*:#iu', '$1=$2nojavascript...', $data);
@@ -1168,13 +1215,13 @@ function wmvc_xss_clean($data)
     // Remove namespaced elements (we do not need them)
     $data = preg_replace('#</*\w+:\w[^>]*+>#i', '', $data);
     $data = preg_replace("/(\b1=1\b|\) OR\b)/", "", $data);
-    $data = preg_replace("/alert\(/", "", $data);
+    $data = preg_replace('/\b(alert|confirm|prompt|eval)\s*\(/i', '', $data);
 
     do
     {
-        // Remove really unwanted tags
+        // Remove really unwanted tags (include svg/math/media and fix iframe typo).
         $old_data = $data;
-        $data = preg_replace('#</*(?:applet|b(?:ase|gsound|link)|embed|frame(?:set)?|i(?:framXe|layer)|l(?:ayer|ink)|meta|object|s(?:cript|tyle)|title|xml)[^>]*+>#i', '', $data);
+        $data = preg_replace('#</*(?:applet|b(?:ase|gsound|link)|embed|frame(?:set)?|i(?:frame|layer)|l(?:ayer|ink)|meta|object|s(?:cript|tyle|vg)|title|xml|math|video|audio|source|form)[^>]*+>#i', '', $data);
     }
     while ($old_data !== $data);
 

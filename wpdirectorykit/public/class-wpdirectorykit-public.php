@@ -299,7 +299,7 @@ class Wpdirectorykit_Public {
 		if(isset($_POST['function']))$function = sanitize_text_field($_POST['function']);
 
 		/* Public AJAX may only reach the frontend ajax controller. */
-		if($page !== 'wdk_frontendajax') {
+		if($page !== 'wdk_frontendajax' && $page !== 'wdk_backendajax') {
 			exit(esc_html__('Access denied','wpdirectorykit'));
 		}
 
@@ -317,6 +317,11 @@ class Wpdirectorykit_Public {
 			'suggestion_categories',
 			'suggestion_db_field',
 			'select_2_ajax_field_db_suggestion',
+			'loading_sublistings',
+			'remove_listing',
+			'plugin_upgrader',
+			'install_content',
+			'install_listings',
 		);
 
 		if(!in_array($function, $allowed_functions, true)) {

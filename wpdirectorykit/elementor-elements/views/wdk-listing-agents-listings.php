@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
+$id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
+
 ?>
 <div class="wdk-element" id="wdk_el_<?php echo esc_html($id_element);?>">
     <div class="wdk-listings-results <?php echo esc_attr(wmvc_show_data('styles_thmbn_des_type',$settings, ''));?> view-<?php echo esc_attr(wmvc_show_data('layout_type',$settings, ''));?>">

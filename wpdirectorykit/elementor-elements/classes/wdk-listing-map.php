@@ -138,7 +138,7 @@ class WdkListingMap extends WdkElementorBase {
         parent::render();
         global $wdk_listing_id;
 
-        $this->data['id_element'] = $this->get_id();
+        $this->data['id_element'] = wdk_sanitize_elementor_id($this->get_id());
         $this->data['settings'] = $this->get_settings();
 
         /* default from settings */
@@ -380,97 +380,17 @@ class WdkListingMap extends WdkElementorBase {
                     [
                         'label' => esc_html__('Styles List', 'wpdirectorykit'),
                         'type' => Controls_Manager::SELECT,
-                        'options' => [
-                            '' => esc_html__('Default', 'wpdirectorykit'),
-                            'custom' => esc_html__('Custom', 'wpdirectorykit'),
-                            'https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}{r}.png' => esc_html__('Light', 'wpdirectorykit'),
-                            'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png' => esc_html__('Osmde', 'wpdirectorykit'),
-                            'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png' => esc_html__('Osmde Fr', 'wpdirectorykit'),
-                            'https://tile.openstreetmap.de/{z}/{x}/{y}.png' => esc_html__('Osmde De', 'wpdirectorykit'),
-                            'https://tile.openstreetmap.org/{z}/{x}/{y}.png' => esc_html__('Mapnik', 'wpdirectorykit'),
-                            'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png' => esc_html__('OpenTopoMap', 'wpdirectorykit'),
-                            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' => esc_html__('WorldImagery', 'wpdirectorykit'),
-                            'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' => esc_html__('Carto DarkMatter', 'wpdirectorykit'),
-                            'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png' => esc_html__('Carto Voyager', 'wpdirectorykit'),
-                            'https://cartodb-basemaps-{s}.global.ssl.fastly.net/dark_all/{z}/{x}/{y}{r}.png' => esc_html__('Maptiler dark (demo)', 'wpdirectorykit'),
-                            'https://{s}.tile.thunderforest.com/mobile-atlas/{z}/{x}/{y}.png' => esc_html__('Thunderforest MobileAtlas', 'wpdirectorykit'),
-                            'https://{s}.tile.thunderforest.com/cycle/{z}/{x}/{y}.png' => esc_html__('Thunderforest OpenCycleMap', 'wpdirectorykit'),
-                            'https://{s}.tile.thunderforest.com/transport-dark/{z}/{x}/{y}.png' => esc_html__('Thunderforest TransportDark', 'wpdirectorykit'),
-                            'https://{s}.tile.thunderforest.com/landscape/{z}/{x}/{y}.png' => esc_html__('Thunderforest Landscape', 'wpdirectorykit'),
-                            'https://{s}.tile.thunderforest.com/outdoors/{z}/{x}/{y}.png' => esc_html__('Thunderforest Outdoors', 'wpdirectorykit'),
-                            'https://{s}.tile.thunderforest.com/pioneer/{z}/{x}/{y}.png' => esc_html__('Thunderforest Pioneer', 'wpdirectorykit'),
-                            'https://{s}.tile.thunderforest.com/neighbourhood/{z}/{x}/{y}.png' => esc_html__('Thunderforest Neighbourhood', 'wpdirectorykit'),
-                            'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png' => esc_html__('CyclOSM', 'wpdirectorykit'),
-                            'https://{s}.tile.jawg.io/jawg-terrain/{z}/{x}/{y}{r}.png' => esc_html__('Jawg Streets', 'wpdirectorykit'),
-                            'https://{s}.tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png' => esc_html__('Jawg Sunny', 'wpdirectorykit'),
-                            'https://{s}.tile.jawg.io/jawg-dark/{z}/{x}/{y}{r}.png' => esc_html__('Jawg Dark', 'wpdirectorykit'),
-                            'https://{s}.tile.jawg.io/jawg-light/{z}/{x}/{y}{r}.png' => esc_html__('Jawg Light', 'wpdirectorykit'),
-                            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}' => esc_html__('World Top oMap', 'wpdirectorykit'),
-                            'google_map' => esc_html__('Google Map Layout', 'wpdirectorykit'),
-                        ],
+                        'options' => array_merge(
+                            array(
+                                '' => esc_html__('Default', 'wpdirectorykit'),
+                                'custom' => esc_html__('Custom', 'wpdirectorykit'),
+                            ),
+                            wdk_osm_free_tile_styles(),
+                            array(
+                                'google_map' => esc_html__('Google Map Layout', 'wpdirectorykit'),
+                            )
+                        ),
                         'default' => '',
-                    ]
-                );
-    
-                $this->add_control(
-                    'jawg_map_key',
-                    [
-                        'label' => __( 'Jawg Map API Key', 'wpdirectorykit' ),
-                        /* translators: 1: URL. */
-                        'description' => wdk_sprintf(__( 'Please follow link and get API key <a href="%1$s" target="_blank"> here </a>', 'wpdirectorykit' ), 'https://www.jawg.io/en/pricing')
-                                        /* translators: 1: URL. */
-                                        .' '.wdk_sprintf(__( 'or check demo maps <a href="%1$s" target="_blank"> here </a>', 'wpdirectorykit' ), 'https://www.jawg.io/en/maps'),
-                        'type' => \Elementor\Controls_Manager::TEXT,
-                        'default' => '',
-                        'condition' => [
-                            'conf_custom_map_style' => [
-                                'https://{s}.tile.jawg.io/jawg-terrain/{z}/{x}/{y}{r}.png',
-                                'https://{s}.tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png',
-                                'https://{s}.tile.jawg.io/jawg-dark/{z}/{x}/{y}{r}.png',
-                                'https://{s}.tile.jawg.io/jawg-light/{z}/{x}/{y}{r}.png',
-                            ],
-                        ],
-                    ]
-                );
-    
-                $this->add_control(
-                    'carto_map_key',
-                    [
-                        'label' => __( 'Carto Map API Key', 'wpdirectorykit' ),
-                        /* translators: 1: URL. */
-                        'description' => wdk_sprintf(__( 'Please follow link and get API key <a href="%1$s" target="_blank"> here </a>', 'wpdirectorykit' ), 'https://carto.com/basemaps/apikey/'),
-                        'type' => \Elementor\Controls_Manager::TEXT,
-                        'default' => '',
-                        'condition' => [
-                            'conf_custom_map_style' => [
-                                'https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}{r}.png',
-                                'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-                                'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-                                'https://cartodb-basemaps-{s}.global.ssl.fastly.net/dark_all/{z}/{x}/{y}{r}.png',
-                            ],
-                        ],
-                    ]
-                );
-                
-                $this->add_control(
-                    'thunderforest_map_key',
-                    [
-                        'label' => __( 'Thunderforest Map API Key', 'wpdirectorykit' ),
-                        /* translators: 1: URL. */
-                        'description' => wdk_sprintf(__( 'Please follow link and get API key <a href="%1$s" target="_blank"> here </a>', 'wpdirectorykit' ), 'https://www.thunderforest.com/pricing/'),
-                        'type' => \Elementor\Controls_Manager::TEXT,
-                        'default' => '',
-                        'condition' => [
-                            'conf_custom_map_style' => [
-                                'https://{s}.tile.thunderforest.com/mobile-atlas/{z}/{x}/{y}.png',
-                                'https://{s}.tile.thunderforest.com/cycle/{z}/{x}/{y}.png',
-                                'https://{s}.tile.thunderforest.com/transport-dark/{z}/{x}/{y}.png',
-                                'https://{s}.tile.thunderforest.com/landscape/{z}/{x}/{y}.png',
-                                'https://{s}.tile.thunderforest.com/outdoors/{z}/{x}/{y}.png',
-                                'https://{s}.tile.thunderforest.com/pioneer/{z}/{x}/{y}.png',
-                                'https://{s}.tile.thunderforest.com/neighbourhood/{z}/{x}/{y}.png',
-                            ],
-                        ],
                     ]
                 );
 

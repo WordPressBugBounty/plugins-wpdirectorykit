@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
+$id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
+
 
 ?>
 <div class="wdk-element" id="wdk_el_<?php echo esc_html($id_element);?>">
@@ -23,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 ajax_results_enabled
         <?php endif;?>
     " 
-    data-el_id="<?php echo esc_attr($this->get_id());?>" 
+    data-el_id="<?php echo esc_attr(wdk_sanitize_elementor_id($this->get_id()));?>" 
     data-el_type="<?php echo esc_attr($this->get_name());?>" 
     <?php
         $post_id = get_the_ID();

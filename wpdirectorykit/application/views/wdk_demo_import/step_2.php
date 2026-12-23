@@ -67,7 +67,7 @@ jQuery( document ).ready(function($) {
         var ajax_param = { 
             "page": 'wdk_backendajax',
             "function": 'install_content',
-            "action": 'wdk_public_action',
+            "action": 'wdk_admin_action',
             "_wpnonce": '<?php echo esc_js(wp_create_nonce( 'wdk-install_content'));?>',
             };
 
@@ -120,7 +120,7 @@ jQuery( document ).ready(function($) {
         var ajax_param = { 
             "page": 'wdk_backendajax',
             "function": 'install_listings',
-            "action": 'wdk_public_action',
+            "action": 'wdk_admin_action',
             "_wpnonce": '<?php echo esc_js(wp_create_nonce( 'wdk-install_listings'));?>',
             };
 
@@ -217,7 +217,7 @@ jQuery( document ).ready(function($) {
             var ajax_param = { 
                                 "page": 'wdk_backendajax',
                                 "function": 'plugin_upgrader',
-                                "action": 'wdk_public_action',
+                                "action": 'wdk_admin_action',
                                 "slug": slug,
                                 "source": source,
                              };

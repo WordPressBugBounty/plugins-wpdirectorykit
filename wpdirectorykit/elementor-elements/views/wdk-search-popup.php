@@ -8,6 +8,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
+
+$id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
  
 ?>
 
