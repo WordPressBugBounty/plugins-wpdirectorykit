@@ -64,7 +64,7 @@ $results_page = get_permalink($results_page);
 </div>
 <script>
  jQuery(document).ready(function($){
-            $('#wdk_el_<?php echo esc_html($id_element);?> .wdk-locations-carousel_ini').slick({
+            $('#wdk_el_<?php echo esc_html($id_element);?> .wdk-locations-carousel_ini').removeAttr('data-slick').removeData('slick').slick({
                 <?php if(!empty($results) && wmvc_show_data('layout_carousel_columns', $settings, 1, TRUE, TRUE) < wmvc_count($results)):?>
                 dots: true,
                 arrows: true,

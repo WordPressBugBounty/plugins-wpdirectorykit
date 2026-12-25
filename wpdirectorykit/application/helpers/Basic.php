@@ -2203,6 +2203,47 @@ if ( ! function_exists('wdk_sanitize_elementor_id'))
 	}
 }
 
+if ( ! function_exists('wmvc_kses_select'))
+{
+	/**
+	 * Fallback allowlist for select markup when another Winter_MVC copy is loaded
+	 * without wmvc_kses_select() (e.g. older bundled 3.7 helpers).
+	 *
+	 * @param string $html Select HTML.
+	 * @return string
+	 */
+	function wmvc_kses_select($html)
+	{
+		return wp_kses(
+			$html,
+			array(
+				'select' => array(
+					'name' => true,
+					'id' => true,
+					'class' => true,
+					'style' => true,
+					'multiple' => true,
+					'size' => true,
+					'autocomplete' => true,
+					'tabindex' => true,
+					'disabled' => true,
+					'required' => true,
+				),
+				'option' => array(
+					'value' => true,
+					'selected' => true,
+					'disabled' => true,
+					'label' => true,
+				),
+				'optgroup' => array(
+					'label' => true,
+					'disabled' => true,
+				),
+			)
+		);
+	}
+}
+
 if ( ! function_exists('wdk_osm_free_tile_styles'))
 {
 	/**

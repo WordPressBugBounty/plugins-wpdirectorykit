@@ -82,7 +82,7 @@ $id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
     <script>
         jQuery(document).ready(function($){
             <?php if(count($images) > 2):?>
-                $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_listing_slider_ini').slick({
+                $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_listing_slider_ini').removeAttr('data-slick').removeData('slick').slick({
                     dots: false,
                     infinite: true,
                     speed: 300,
@@ -112,7 +112,7 @@ $id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
                     ]
                 });
 
-                $('#wdk_el_<?php echo esc_html($id_element);?> .banner-thumbs').slick({
+                $('#wdk_el_<?php echo esc_html($id_element);?> .banner-thumbs').removeAttr('data-slick').removeData('slick').slick({
                     asNavFor: '#wdk_el_<?php echo esc_html($id_element);?> .wdk_listing_slider_ini',
                     dots: false,
                     arrows: false,

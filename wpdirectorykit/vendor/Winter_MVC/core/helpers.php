@@ -865,41 +865,44 @@ function wmvc_select_option($field_name, $options = array(), $selected = NULL, $
     return $output;
 }
 
-/**
- * Allowlist for select markup returned by wmvc_select_option().
- *
- * @param string $html Select HTML.
- * @return string
- */
-function wmvc_kses_select($html)
+if ( ! function_exists('wmvc_kses_select'))
 {
-    return wp_kses(
-        $html,
-        array(
-            'select' => array(
-                'name' => true,
-                'id' => true,
-                'class' => true,
-                'style' => true,
-                'multiple' => true,
-                'size' => true,
-                'autocomplete' => true,
-                'tabindex' => true,
-                'disabled' => true,
-                'required' => true,
-            ),
-            'option' => array(
-                'value' => true,
-                'selected' => true,
-                'disabled' => true,
-                'label' => true,
-            ),
-            'optgroup' => array(
-                'label' => true,
-                'disabled' => true,
-            ),
-        )
-    );
+	/**
+	 * Allowlist for select markup returned by wmvc_select_option().
+	 *
+	 * @param string $html Select HTML.
+	 * @return string
+	 */
+	function wmvc_kses_select($html)
+	{
+		return wp_kses(
+			$html,
+			array(
+				'select' => array(
+					'name' => true,
+					'id' => true,
+					'class' => true,
+					'style' => true,
+					'multiple' => true,
+					'size' => true,
+					'autocomplete' => true,
+					'tabindex' => true,
+					'disabled' => true,
+					'required' => true,
+				),
+				'option' => array(
+					'value' => true,
+					'selected' => true,
+					'disabled' => true,
+					'label' => true,
+				),
+				'optgroup' => array(
+					'label' => true,
+					'disabled' => true,
+				),
+			)
+		);
+	}
 }
 
 function wmvc_upload_media($field_name, $image_id)

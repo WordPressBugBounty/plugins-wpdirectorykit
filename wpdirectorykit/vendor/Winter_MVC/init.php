@@ -3,13 +3,13 @@
 /**
  * Winter_MVC library
  *
- * @version 3.7
+ * @version 3.8
  *
  * @author SWIT
  * @link https://github.com/sandiwinter/winter_mvc
  */
 
-$Winter_MVC_version_this = 3.7;
+$Winter_MVC_version_this = 3.8;
 
 global $Winter_MVC;
 

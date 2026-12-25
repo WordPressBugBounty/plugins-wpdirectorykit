@@ -231,7 +231,7 @@ jQuery(document).ready(function($){
             $(thumbsSelector).slick('unslick');
         }
 
-        $(sliderSelector).slick({
+        $(sliderSelector).removeAttr('data-slick').removeData('slick').slick({
             <?php if (!empty($images) && wmvc_show_data('layout_carousel_columns', $settings, 1, TRUE, TRUE) < wmvc_count($images)): ?>
                 dots: true,
                 arrows: true,
@@ -263,7 +263,7 @@ jQuery(document).ready(function($){
         });
 
         if ($(thumbsSelector).length) {
-            $(thumbsSelector).slick({
+            $(thumbsSelector).removeAttr('data-slick').removeData('slick').slick({
                 slidesToShow: <?php echo (!empty(trim(wmvc_show_data('styles_thmbn_nav_columns', $settings, '4', TRUE, TRUE)))) ? wdk_js_setting_int('styles_thmbn_nav_columns', $settings, '4') : 4; ?>,
                 slidesToScroll: 1,
                 asNavFor: sliderSelector,

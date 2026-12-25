@@ -123,7 +123,7 @@ $id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
 <?php if ($settings['layout_type'] == 'carousel'): ?>
     <script>
         jQuery(document).ready(function($) {
-            var el = $('#wdk_el_<?php echo esc_html($id_element); ?> .wdk_results_listings_slider_ini').slick({
+            var el = $('#wdk_el_<?php echo esc_html($id_element); ?> .wdk_results_listings_slider_ini').removeAttr('data-slick').removeData('slick').slick({
                 <?php if (!empty($results) && wmvc_show_data('layout_carousel_columns', $settings, 1, TRUE, TRUE) < wmvc_count($results)): ?>
                     dots: true,
                     arrows: true,

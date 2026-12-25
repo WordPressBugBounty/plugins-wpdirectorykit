@@ -112,7 +112,7 @@ $results_page = get_permalink($results_page);
     <?php if($settings['enable_carousel'] == 'yes'):?>
     <script>
         jQuery(document).ready(function($){
-            var el = $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_slider_ini').slick({
+            var el = $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_slider_ini').removeAttr('data-slick').removeData('slick').slick({
                 dots: true,
                 arrows: true,
                 slidesToShow: <?php echo (!empty(trim(wmvc_show_data('layout_carousel_columns', $settings, '3', TRUE, TRUE)))) ? wdk_js_setting_int('layout_carousel_columns', $settings, '3') : 3;?>,

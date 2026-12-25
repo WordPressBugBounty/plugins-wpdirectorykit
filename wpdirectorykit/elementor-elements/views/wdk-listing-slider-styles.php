@@ -182,7 +182,7 @@ $id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
             var thumbsSelector = '#wdk_el_<?php echo esc_html($id_element);?> .banner-thumbs';
 
             // Initialize main slider and thumbs
-            var $slider = $(sliderSelector).slick({
+            var $slider = $(sliderSelector).removeAttr('data-slick').removeData('slick').slick({
                 <?php if(!empty($images) && wmvc_show_data('layout_carousel_columns', $settings, 1, TRUE, TRUE) < wmvc_count($images)):?>
                 dots: true,
                 arrows: true,
@@ -215,7 +215,7 @@ $id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
                 asNavFor: thumbsSelector,
             });
 
-            var $thumbs = $(thumbsSelector).slick({
+            var $thumbs = $(thumbsSelector).removeAttr('data-slick').removeData('slick').slick({
                 slidesToShow: <?php echo (!empty(trim(wmvc_show_data('styles_thmbn_nav_columns', $settings, '4', TRUE, TRUE)))) ? wdk_js_setting_int('styles_thmbn_nav_columns', $settings, '4') : 4;?>,
                 slidesToScroll: 1,
                 asNavFor: sliderSelector,

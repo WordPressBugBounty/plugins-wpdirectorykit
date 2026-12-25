@@ -179,7 +179,7 @@ $id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
     <?php if($settings['layout_type'] == 'carousel'):?>
     <script>
         jQuery(document).ready(function($){
-            var el = $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_results_listings_slider_ini').slick({
+            var el = $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_results_listings_slider_ini').removeAttr('data-slick').removeData('slick').slick({
                 dots: true,
                 arrows: true,
                 rtl: localStorage.getItem('siteDirection') == "rtl" ? true : false,

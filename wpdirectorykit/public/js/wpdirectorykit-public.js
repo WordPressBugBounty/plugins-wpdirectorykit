@@ -857,7 +857,8 @@ var resetSearchFields = () => {
 if (typeof wdk_result_listings_thumbnail_slider != 'function') {
     var wdk_result_listings_thumbnail_slider = ($wrapper = 'body') => {
         if(typeof jQuery.fn.slick == 'function') {
-            jQuery('.wdk_js_gallery_slider_box', $wrapper).each(function(){
+            // Only WDK listing cards — ignore arbitrary .wdk_js_gallery_slider_box pasted elsewhere.
+            jQuery('.wdk-listing-card .wdk_js_gallery_slider_box', $wrapper).each(function(){
                 var _this = jQuery(this); 
 
                 if($wrapper == 'body') {
@@ -868,22 +869,38 @@ if (typeof wdk_result_listings_thumbnail_slider != 'function') {
                     return true;
                 }
 
-                // Check if the slider exists and is initialized
-                if (_this.find('.wdk_js_gallery_slider').length > 0 && _this.find('.wdk_js_gallery_slider').hasClass('slick-initialized')) {
-                    _this.find('.wdk_js_gallery_slider').slick('unslick');
+                var $slider = _this.find('.wdk_js_gallery_slider');
+                if (!$slider.length) {
+                    return true;
                 }
 
+                // Check if the slider exists and is initialized
+                if ($slider.hasClass('slick-initialized')) {
+                    $slider.slick('unslick');
+                }
 
-                _this.find('.wdk_js_gallery_slider').slick({
+                // Never let data-slick influence initialization.
+                $slider.removeAttr('data-slick').removeData('slick');
+
+                var slickOpts = {
                     dots: true,
                     infinite: true,
                     speed: 500,
                     fade: true,
                     arrows: true,
-                    cssEase: 'linear',
-                    nextArrow: _this.find('.wdk_js_gallery_slider-carousel_arrows .wdk-slider-next'),
-                    prevArrow: _this.find('.wdk_js_gallery_slider-carousel_arrows .wdk-slider-prev'),
-                });
+                    cssEase: 'linear'
+                };
+
+                var $nextArrow = _this.find('.wdk_js_gallery_slider-carousel_arrows .wdk-slider-next');
+                var $prevArrow = _this.find('.wdk_js_gallery_slider-carousel_arrows .wdk-slider-prev');
+                if ($nextArrow.length) {
+                    slickOpts.nextArrow = $nextArrow;
+                }
+                if ($prevArrow.length) {
+                    slickOpts.prevArrow = $prevArrow;
+                }
+
+                $slider.slick(slickOpts);
             });
         }
     };

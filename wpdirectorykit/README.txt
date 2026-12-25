@@ -4,7 +4,7 @@ Donate link: https://wpdirectorykit.com/donate/
 Tags: directory,business directory,directory plugin,real estate,listing,classified ads,member directory
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 1.6.10
+Stable tag: 1.6.12
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -200,6 +200,12 @@ First you map fields then import this CSV/XML file into WP Directory Kit Plugin
 15. Block Latest Listings
 
 == Changelog ==
+
+= 1.6.12 =
+* Security hardening: Slick slider initialization (data-slick)
+
+= 1.6.11 =
+* Compatibility fix: Winter_MVC 3.8 so wmvc_kses_select() loads correctly with other plugins
 
 = 1.6.10 =
 * Security hardening

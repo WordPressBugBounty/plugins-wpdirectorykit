@@ -149,7 +149,7 @@ $id_element = wdk_sanitize_elementor_id(isset($id_element) ? $id_element : '');
     <?php if($settings['gallery_enable'] != 'yes'):?>
     <script>
         jQuery(document).ready(function($){
-            $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_listing_slider_ini').slick({
+            $('#wdk_el_<?php echo esc_html($id_element);?> .wdk_listing_slider_ini').removeAttr('data-slick').removeData('slick').slick({
                 <?php if(1 < wmvc_count($images)):?>
                 dots: true,
                 arrows: true,
